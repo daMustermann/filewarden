@@ -19,6 +19,7 @@ pub const PROGRAM_KEYS: &[&str] = &["git_path", "ide_path", "terminal_path", "te
 /// carried them), and kept as they are at an import.
 pub const PRIVATE_KEYS: &[&str] = &[
     "search_history",
+    "saved_searches",
     "session_tabs",
     "session_panes",
     "session_tab_marks",
@@ -132,6 +133,7 @@ pub fn apply_import(text: String, dialogs: Option<bool>, take_programs: bool, cx
             s.session_active = old.session_active;
             s.saved_sessions = old.saved_sessions.clone();
             s.search_history = old.search_history.clone();
+            s.saved_searches = old.saved_searches.clone();
             s.dialog_folders = old.dialog_folders.clone();
             s.dock_weather_city = old.dock_weather_city.clone();
             s.ferry_name = old.ferry_name.clone();

@@ -77,14 +77,13 @@ fn open_in_rustyfiles(path: PathBuf) {
         if rf_win::single_instance::send_to(&rf_win::single_instance::instance_name(), &msg) {
             return;
         }
-        let exe = std::env::current_exe().map(|e| e.with_file_name("rustyfiles.exe"));
-        match exe {
-            Ok(exe) if exe.exists() => {
+        match rf_win::package::main_exe_beside_current() {
+            Some(exe) if exe.exists() => {
                 if let Err(e) = std::process::Command::new(exe).arg(arg).spawn() {
-                    log::warn!("rustyfiles başlatılamadı: {e}");
+                    log::warn!("Filewarden başlatılamadı: {e}");
                 }
             }
-            _ => log::warn!("rustyfiles.exe bulunamadı"),
+            _ => log::warn!("filewarden.exe bulunamadı"),
         }
     });
 }

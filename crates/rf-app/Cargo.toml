@@ -6,7 +6,7 @@ license.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "rustyfiles"
+name = "filewarden"
 path = "src/main.rs"
 
 [[bin]]
@@ -21,6 +21,8 @@ path = "src/bin/directlook.rs"
 ureq = { version = "~3.5", features = ["socks-proxy"] }
 sha2.workspace = true
 rf-core.workspace = true
+rf-ai.workspace = true
+rf-agent.workspace = true
 # the Open/Save dialog request types (the DLL itself is a separate build output)
 rf-dialog = { path = "../rf-dialog" }
 rf-archive.workspace = true

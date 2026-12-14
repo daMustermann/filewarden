@@ -642,7 +642,6 @@
  "44eefb21": "Halaman tertentu",
  "8abfda23": "Dibuka apabila \"Buka halaman tertentu\" dipilih.",
  "105a7f91": "Gunakan tab yang sedang dibuka",
- "76ce6444": "Sentiasa bertukar ke tab yang baru dibuka",
  "714b676f": "Panel dwi",
  "abb07624": "Buka tab baharu dalam dwi-anak tetingkap",
  "6b2a49a2": "Orientasi dwi-anak tetingkap",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Cadangan",
  "7e7497ff": "Cadangan satu baris di bahagian bawah tetingkap apabila ia membantu: setiap satu sekali, paling banyak satu sehari",
  "19595131": "Cipta pintasan di sini",
- "390404ff": "Ikon Windows pada bar sisi",
- "523f5292": "Ikon Penjelajah Fail Windows pada baris bar sisi",
  "2fd3de4f": "Untuk menukar pintasan, klik satu arahan dan tekan kekunci baharu (Esc: batal, Delete: tiada pintasan). ↺ memulihkan lalai.",
  "dd1f0ca0": "Ikon aplikasi pada imej kecil",
  "a3f1d4dd": "Dalam grid, ikon kecil aplikasi yang membuka fail, di sudut imej kecilnya",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Folder dibuka dari tempat lain",
  "6391aa62": "Win+E, desktop, serta folder yang dibuka menggantikan Explorer dan program lain: ia dibuka dalam tab baharu tetingkap yang sedang terbuka, atau dalam tetingkap sendiri.",
  "1208ad41": "Satu bar semasa tetingkap dimaksimumkan",
- "3b7db618": "Sentiasa satu bar",
- "73e85597": "Dengan satu bar, tiga pulau bergabung menjadi satu bar merentasi seluruh skrin: hanya semasa tetingkap dimaksimumkan, atau sentiasa. Rupa bar datang daripada \"Latar Dock apabila dimaksimumkan\". Ia berfungsi semasa \"Halang tetingkap daripada masuk ke bawah Dock\" dihidupkan, dan masih tersembunyi dalam skrin penuh serta apabila Dock disembunyikan secara automatik."
+ "3b7db618": "Sentiasa satu bar"
 }

@@ -60,7 +60,7 @@ jobs:
         with:
           name: rustyfiles-arm64
           path: |
-            target/aarch64-pc-windows-msvc/release/rustyfiles.exe
+            target/aarch64-pc-windows-msvc/release/filewarden.exe
             target/aarch64-pc-windows-msvc/release/directlook.exe
             target/aarch64-pc-windows-msvc/release/rustyfiles-shellguard.exe
             target/aarch64-pc-windows-msvc/release/rustyfiles-elevated.exe

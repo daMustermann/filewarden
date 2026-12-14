@@ -10,15 +10,19 @@ use std::time::Duration;
 use velopack::sources::GithubSource;
 use velopack::{UpdateCheck, UpdateInfo, UpdateManager, VelopackApp};
 
-pub const REPO: &str = "https://github.com/gelenmedya/rustyfiles";
+/// Filewarden's own feed. No releases exist yet, so a check finds nothing and the
+/// fork can never be replaced by an upstream rustyfiles build.
+pub const REPO: &str = "https://github.com/gelenmedya/filewarden";
+/// This fork has no update feed of its own yet.
+pub const UPDATES_ENABLED: bool = false;
 /// AppUserModelID of the installed app (Velopack names shortcuts "velopack.<pack id>").
-pub const APP_ID: &str = "velopack.rustyfiles";
+pub const APP_ID: &str = "velopack.filewarden";
 
 /// The id this copy's windows have on the taskbar: the portable copy's own, so that its windows neither group under the installed
 /// copy's pinned button nor start the installed copy from it (discussion 1208). Notifications keep [`APP_ID`], which is the one
 /// a shortcut is registered for.
 pub fn window_app_id() -> &'static str {
-    if rf_win::portable::data_dir().is_some() { "velopack.rustyfiles.portable" } else { APP_ID }
+    if rf_win::portable::data_dir().is_some() { "velopack.filewarden.portable" } else { APP_ID }
 }
 
 /// Whether a process started with this first argument may apply a waiting update as it starts. Velopack does that before any code
@@ -375,6 +379,12 @@ pub fn newer_than_waiting(target: &str, waiting: &str) -> bool {
 }
 
 fn check_with(download: bool, quiet: bool) {
+    if !UPDATES_ENABLED {
+        if !quiet {
+            set(State::NotInstalled);
+        }
+        return;
+    }
     if std::env::var_os("RUSTYFILES_FAKE_UPDATE").is_some() {
         return fake_check(download);
     }
@@ -459,6 +469,9 @@ fn check_with(download: bool, quiet: bool) {
 /// Downloads the update a check found and left (`State::Available`), or looks again and downloads when there is none kept.
 /// Blocking: call off the UI thread.
 pub fn download_available() {
+    if !UPDATES_ENABLED {
+        return;
+    }
     if std::env::var_os("RUSTYFILES_FAKE_UPDATE").is_some() {
         return fake_download();
     }

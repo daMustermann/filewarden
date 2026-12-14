@@ -642,7 +642,6 @@
  "44eefb21": "Konkrētas lapas",
  "8abfda23": "Tiek atvērts, kad atlasīts “Atvērt konkrētas lapas”.",
  "105a7f91": "Izmantot pašlaik atvērtās cilnes",
- "76ce6444": "Vienmēr pārslēgties uz jaunatvērto cilni",
  "714b676f": "Dubultpanelis",
  "abb07624": "Atvērt jaunas cilnes dubultpanelī",
  "6b2a49a2": "Dubultpaneļa orientācija",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Ieteikumi",
  "7e7497ff": "Viena rindiņa ar ieteikumu loga apakšā, kad tas noderētu: katrs vienu reizi, ne vairāk kā viens dienā",
  "19595131": "Izveidot īsceļus šeit",
- "390404ff": "Windows ikonas sānjoslā",
- "523f5292": "Windows File Explorer ikonas sānjoslas rindās",
  "2fd3de4f": "Lai mainītu saīsni, noklikšķiniet uz komandas un nospiediet jaunos taustiņus (Esc: atcelt, Delete: bez saīsnes). ↺ atjauno noklusējumu.",
  "dd1f0ca0": "Lietotnes ikona sīktēlos",
  "a3f1d4dd": "Režģī – lietotnes, kas atver failu, mazā ikona sīktēla stūrī",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Citur atvērtās mapes",
  "6391aa62": "Win+E, darbvirsma, mapes, kas atvērtas Explorer vietā, un citas programmas: tās atveras jaunā cilnē esošajā atvērtajā logā vai savā logā.",
  "1208ad41": "Viena josla, kad logs ir maksimizēts",
- "3b7db618": "Vienmēr viena josla",
- "73e85597": "Ar vienu joslu trīs salas saplūst vienā joslā visā ekrāna platumā: tikai tad, kad logs ir maksimizēts, vai vienmēr. Joslas izskatu nosaka „Doka fons, kad logs ir maksimizēts”. Tas darbojas, kad ir ieslēgts „Neļaut logiem nokļūt zem Dock”, un joprojām paslēpjas pilnekrāna režīmā un tad, kad Dock ir automātiski paslēpts."
+ "3b7db618": "Vienmēr viena josla"
 }

@@ -13,6 +13,32 @@
 
 <p align="center"><sub>Dies ist eine Übersetzung; maßgeblich ist die englische <a href="README.md">README</a>.</sub></p>
 
+> ## Filewarden
+>
+> Dieses Repository ist **Filewarden**, ein Fork von rustyfiles mit einem KI-Assistenten
+> als erster Funktion. Er spricht mit jedem OpenAI-kompatiblen Endpunkt (llama.cpp,
+> Ollama, LM Studio, OpenAI, OpenRouter, vLLM) oder mit keinem: Ohne Endpunkt arbeitet
+> die App wie ein normaler Dateimanager. `?` in der Adressleiste fragt, ein Rechtsklick
+> auf eine Datei oder einen Ordner zeigt die passenden Zeilen.
+>
+> Der Assistent liest Office-Dokumente (DOCX, XLSX, PPTX, ODF, RTF, HTML) und Text in
+> Bildern mit Windows OCR, beides auf dem PC. Alles ist optional: die Optionen im Panel
+> schalten Kontextmenü, Datei-Werkzeuge, Dokumente, OCR und Änderungspläne einzeln an
+> oder aus. Änderungen sind zuerst ein Plan: der Assistent schlägt vor, **Anwenden**
+> führt aus. Verschieben und Kopieren nutzen die Engine der App, Löschen geht in den
+> Papierkorb, und ein Klick nimmt einen ganzen Plan zurück.
+> Einrichtung, Schalter, Datenschutz und Grenzen: [docs/ai.md](docs/ai.md).
+>
+> Zwei weitere Hauptfunktionen kommen aus der App und sind hier beschrieben:
+> [Datenträgerbelegung](docs/disk-usage.md) (TreeSize-ähnliche Karte, größte Ordner
+> zuerst) und [Suche mit Namensindex](docs/search.md) (sofortige Treffer von lokalen
+> Laufwerken, ohne die Platte bei jeder Suche zu lesen). Die Suche findet auch den
+> **Inhalt**: `inhalt:Rechnung` liest Textdateien, Office-Dokumente und auf Wunsch
+> Text in Bildern. Suchen lassen sich unter dem Suchfeld merken, und jeder Ordner
+> behält im Assistenten seinen eigenen Chat.
+>
+> Der Rest dieser README beschreibt das Ursprungsprojekt.
+
 <img alt="rustyfiles: ein Dateimanager für Windows und macOS, der nie einfriert. In Rust geschrieben. Dargestellt als rustyfiles-Fenster mit einem Ordner mit 100,000 Dateien, geöffnet in 105 ms" src="docs/readme/cover.png" width="100%">
 
 <p align="center">

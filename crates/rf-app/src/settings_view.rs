@@ -6218,33 +6218,20 @@ fn download_update_now(cx: &mut App) {
     .detach();
 }
 
-const REPO_URL: &str = "https://github.com/gelenmedya/rustyfiles";
-const SITE_URL: &str = "https://rustyfiles.com";
-const DISCORD_URL: &str = "https://discord.gg/K2banZ36zJ";
-const ISSUES_URL: &str = "https://github.com/gelenmedya/rustyfiles/issues/new";
-const RELEASES_URL: &str = "https://github.com/gelenmedya/rustyfiles/releases";
+const REPO_URL: &str = "https://github.com/gelenmedya/filewarden";
+const ISSUES_URL: &str = "https://github.com/gelenmedya/filewarden/issues/new";
+const RELEASES_URL: &str = "https://github.com/gelenmedya/filewarden/releases";
 
-/// The About page's top: the logo beside the name (the brand wordmark, as on rustyfiles.com and the speed test card), drawn once per
-/// theme at twice its size so it stays sharp up to 200 % scaling.
+/// The About page's top: the fork's own name, where upstream drew its wordmark.
 fn about_wordmark(p: &Palette) -> AnyElement {
-    use std::sync::{Arc, Mutex};
-    static DRAWN: Mutex<[Option<Arc<gpui_kit::RenderImage>>; 2]> = Mutex::new([None, None]);
-    const HEIGHT: f32 = 44.0;
-    let ink = if p.dark { crate::brand::WORDMARK_INK } else { "#1b1a1f" };
-    let image = {
-        let mut drawn = DRAWN.lock().unwrap_or_else(|e| e.into_inner());
-        let slot = &mut drawn[p.dark as usize];
-        if slot.is_none() {
-            *slot = crate::brand::wordmark_image((HEIGHT * 2.0) as u32, ink);
-        }
-        slot.clone()
-    };
-    let Some(image) = image else { return div().into_any_element() };
     div()
         .px_1()
         .pt_2()
         .pb_3()
-        .child(gpui_kit::img(image).h(px(HEIGHT)).w(px(HEIGHT * crate::brand::wordmark_aspect())))
+        .text_3xl()
+        .font_weight(FontWeight::BOLD)
+        .text_color(p.text)
+        .child("Filewarden")
         .into_any_element()
 }
 
@@ -6283,19 +6270,21 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
         card(
             p,
             L::FolderOpen,
-            "rustyfiles",
+            "Filewarden",
             Some(&version),
-            button("copy-ver", p, t!("Kopyala"), move |_, cx| cx.write_to_clipboard(ClipboardItem::new_string(format!("rustyfiles {ver}")))),
+            button("copy-ver", p, t!("Kopyala"), move |_, cx| cx.write_to_clipboard(ClipboardItem::new_string(format!("Filewarden {ver}")))),
         ),
         update_card(p, &s),
         section(p, "GitHub"),
-        link_row(p, "gh-star", L::Star, t!("GitHub'da yıldız ver"), Some(t!("rustyfiles işinize yarıyorsa başkalarının da bulmasına yardım eder.")), |_, _| open_url(REPO_URL)),
-        link_row(p, "coffee", L::Coffee, t!("Geliştiriciye bir kahve ısmarla"), Some(t!("rustyfiles'ı tek başıma geliştiriyorum; her destek, devam etmeme yardım eder.")), |_, _| open_url(crate::installer::DONATE)),
+        link_row(p, "gh-star", L::Star, t!("GitHub'da yıldız ver"), Some(t!("Filewarden işinize yarıyorsa başkalarının da bulmasına yardım eder.")), |_, _| open_url(REPO_URL)),
         link_row(p, "gh-issue", L::MessageSquare, t!("Hata bildir ya da öneride bulun"), None, |_, _| open_url(ISSUES_URL)),
         link_row(p, "gh-notes", L::ScrollText, t!("Sürüm notları"), None, |_, _| open_url(RELEASES_URL)),
-        section(p, t!("Topluluk")),
-        link_row(p, "site", L::Globe, t!("Web sitesi"), Some("rustyfiles.com"), |_, _| open_url(SITE_URL)),
-        link_row(p, "discord", L::Users, t!("Discord sunucusu"), Some(t!("Soru sor, fikir paylaş, yeni sürümlerden haberdar ol.")), |_, _| open_url(DISCORD_URL)),
+        div()
+            .px_1()
+            .text_xs()
+            .text_color(p.text_secondary)
+            .child(t!("Filewarden, MIT lisanslı rustyfiles'ın bir çatalıdır. Özgün çalışma: Özer Güzel."))
+            .into_any_element(),
         div()
             .px_1()
             .text_xs()

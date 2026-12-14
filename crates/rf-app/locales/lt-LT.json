@@ -642,7 +642,6 @@
  "44eefb21": "Nurodyti puslapiai",
  "8abfda23": "Atidaroma pasirinkus „Atidaryti nurodytus puslapius“.",
  "105a7f91": "Naudoti šiuo metu atidarytus skirtukus",
- "76ce6444": "Visada perjungti į naujai atidarytą skirtuką",
  "714b676f": "Dviguba sritis",
  "abb07624": "Atidaryti naujus skirtukus dvigubojoje srityje",
  "6b2a49a2": "Dvigubosios srities padėtis",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Siūlymai",
  "7e7497ff": "Vienos eilutės patarimas lango apačioje, kai jis padėtų: kiekvienas po kartą, daugiausia vienas per dieną",
  "19595131": "Kurti nuorodas čia",
- "390404ff": "Windows piktogramos šoninėje juostoje",
- "523f5292": "Windows failų naršyklės piktogramos šoninės juostos eilutėse",
  "2fd3de4f": "Norėdami pakeisti spartųjį klavišą, spustelėkite komandą ir paspauskite naujus klavišus (Esc: atsisakyti, Delete: be spartiojo klavišo). ↺ atkuria numatytąjį.",
  "dd1f0ca0": "Programos piktograma peržiūrose",
  "a3f1d4dd": "Tinklelyje – mažoji piktograma programos, kuri atidaro failą, peržiūros kampe",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Aplankai, atidaryti iš kitur",
  "6391aa62": "Win+E, darbalaukis, aplankai, atidaromi vietoj Explorer, ir kitos programos: jie atidaromi naujame atidaryto lango skirtuke arba atskirame lange.",
  "1208ad41": "Viena juosta, kai langas išdidintas",
- "3b7db618": "Visada viena juosta",
- "73e85597": "Su viena juosta trys salelės susijungia į vieną juostą per visą ekraną: tik tada, kai langas išdidintas, arba visada. Kaip juosta atrodo, nustatoma pagal „Dock fonas išdidinus langą“. Tai veikia, kai įjungta „Neleisti langams slysti po Dock“, ir vis tiek slepiasi visame ekrane bei automatiškai paslėpta."
+ "3b7db618": "Visada viena juosta"
 }

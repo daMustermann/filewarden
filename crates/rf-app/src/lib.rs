@@ -2,6 +2,7 @@
 
 mod actions;
 mod admin_helper;
+mod ai;
 mod torrent_choice;
 mod state_api;
 mod convert_audio;
@@ -114,6 +115,7 @@ mod run_names;
 mod settings_rows;
 mod search_kinds;
 mod search_pipe;
+mod content_search;
 mod hotkey_field;
 mod recycle_settings_view;
 mod recycle_text;
@@ -300,7 +302,7 @@ pub(crate) fn dialog_registration(mode: DialogReg) -> anyhow::Result<bool> {
             reg::enable(dll, reg::CLASSES)?;
             true
         }
-        (DialogReg::Enable, None) => anyhow::bail!("{} could not be copied from next to rustyfiles.exe", reg::DLL_NAME),
+        (DialogReg::Enable, None) => anyhow::bail!("{} could not be copied from next to filewarden.exe", reg::DLL_NAME),
         (DialogReg::Follow, Some(dll)) => reg::point_to(dll, reg::CLASSES),
         (DialogReg::Follow, None) => false,
     };
@@ -1059,8 +1061,14 @@ pub fn main() {
     // (nor from the switcher preview, a try-out of one window: it re-points nothing in the registry, config directory or not)
     // (nor from a portable copy while the installed one is there: those registrations are the installed copy's, discussion 1208)
     let portable_beside_installed = rf_win::portable::data_dir().is_some()
-        && std::env::var_os("LOCALAPPDATA").is_some_and(|d| std::path::Path::new(&d).join(r"rustyfiles\current\rustyfiles.exe").is_file());
-    let registers = pick.is_none() && !dock && !switcher_preview && std::env::var_os("RUSTYFILES_CONFIG_DIR").is_none() && !portable_beside_installed;
+        && std::env::var_os("LOCALAPPDATA").is_some_and(|d| {
+            [r"rustyfiles\current\filewarden.exe", r"rustyfiles\current\rustyfiles.exe"]
+                .iter()
+                .any(|p| std::path::Path::new(&d).join(p).is_file())
+        });
+    // A test copy (its own settings folder, under either name) never re-points the user's registrations.
+    let test_copy = ["FILEWARDEN_CONFIG_DIR", "RUSTYFILES_CONFIG_DIR"].iter().any(|v| std::env::var_os(v).is_some());
+    let registers = pick.is_none() && !dock && !switcher_preview && !test_copy && !portable_beside_installed;
     std::thread::spawn(move || {
         // copies opened/copied out of archives days ago, and drops from archivers a transfer never finished with
         if !dock {

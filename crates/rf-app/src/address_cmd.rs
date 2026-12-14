@@ -53,6 +53,18 @@ impl Workspace {
     ///
     /// Called by the Enter handler of the address field only.
     pub(super) fn enter_address_text(&mut self, text: String, from_completion: bool, window: &mut Window, cx: &mut Context<Self>) {
+        // A question for the assistant: `?` at the start of the address field. Not in
+        // another app's Open/Save dialog: the assistant is not part of that dialog.
+        if self.picker.is_none() {
+            if let Some(question) = text.trim().strip_prefix('?').map(str::trim).filter(|q| !q.is_empty()) {
+                let question = question.to_string();
+                let view = self.active_tab().clone();
+                self.address.update(cx, |s, cx| s.set_value("", window, cx));
+                crate::ai::panel::open(view, Some(question), window, cx);
+                cx.notify();
+                return;
+            }
+        }
         let Some(loc) = parse_location(&text) else {
             self.focus_active(window, cx);
             cx.notify();

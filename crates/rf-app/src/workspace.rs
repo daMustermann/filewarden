@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use gpui_kit::assets::IconName as L;
 use gpui_kit::component::input::{InputEvent, InputState};
+use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::{Icon, TitleBar, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
@@ -1636,6 +1637,17 @@ fn remember_search(history: &mut Vec<String>, q: &str) {
     history.truncate(10);
 }
 
+/// Puts a search at the front of the saved ones (once, whatever its case; twenty are kept).
+fn remember_saved(saved: &mut Vec<String>, q: &str) {
+    let q = q.trim();
+    if q.is_empty() {
+        return;
+    }
+    saved.retain(|h| !h.eq_ignore_ascii_case(q) && rf_core::entry::fold_case(h) != rf_core::entry::fold_case(q));
+    saved.insert(0, q.to_string());
+    saved.truncate(20);
+}
+
 /// Where an arrow key lands in the previous-searches list (`rows` counts the clear row at the end):
 /// down from no highlight is the first search, up from none is the clear row, and both wrap round,
 /// the way the address completions walk.
@@ -1653,7 +1665,7 @@ fn search_history_step(sel: Option<usize>, rows: usize, down: bool) -> Option<us
 
 #[cfg(test)]
 mod search_history_tests {
-    use super::search_history_step;
+    use super::{remember_saved, remember_search, search_history_step};
 
     #[test]
     fn the_arrow_keys_walk_the_previous_searches_and_wrap() {
@@ -1665,6 +1677,23 @@ mod search_history_tests {
         assert_eq!(search_history_step(Some(0), 4, false), Some(3), "up past the first search wraps to the clear row");
         assert_eq!(search_history_step(Some(2), 4, false), Some(1));
         assert_eq!(search_history_step(None, 0, true), None, "no list, no highlight");
+    }
+
+    #[test]
+    fn a_saved_search_stands_once_and_the_list_stays_short() {
+        let mut saved = vec!["alt".to_string()];
+        remember_saved(&mut saved, "Rechnung");
+        remember_saved(&mut saved, "  rechnung ");
+        remember_saved(&mut saved, "rechnung");
+        assert_eq!(saved, ["rechnung", "alt"]);
+        for i in 0..30 {
+            remember_saved(&mut saved, &format!("suche {i}"));
+        }
+        assert_eq!(saved.len(), 20);
+        assert_eq!(saved[0], "suche 29");
+        let mut history = Vec::new();
+        remember_search(&mut history, "a");
+        assert_eq!(history, ["a"], "the history keeps its own rule");
     }
 }
 
@@ -4079,52 +4108,170 @@ impl Workspace {
         self.focus_active(window, cx);
     }
 
-    /// Under the empty search box: the searches run before (a click, or the arrows and Enter, run one again).
+    /// Under the search box: saved searches, the searches run before (a click, or the arrows and
+    /// Enter, run one again), and the content search's options (`inhalt:`). A saved search runs
+    /// with one click, like a bookmark for a query.
     fn render_search_history(&self, p: &Palette, cx: &mut Context<Self>) -> Option<AnyElement> {
-        if !self.search_mode || !self.search.read(cx).value().trim().is_empty() {
+        if !self.search_mode {
             return None;
         }
-        let history = cx.global::<crate::settings::Settings>().search_history.clone();
-        if history.is_empty() {
+        let typed = self.search.read(cx).value().trim().to_string();
+        // A typed query is not covered by a menu: the star beside the field keeps it.
+        if !typed.is_empty() {
             return None;
         }
-        let clear_sel = self.search_hist_sel == Some(history.len());
-        let mut list = v_flex().absolute().top(px(38.)).left_0().right_0().py_1().rounded(theme::RADIUS).bg(p.card_bg).border_1().border_color(p.border).shadow_lg();
-        let row = |id: ElementId| h_flex().id(id).mx_1().px_2().h(px(28.)).gap_2().items_center().rounded(theme::RADIUS_SM).text_sm().hover(|s| s.bg(p.hover)).cursor_pointer();
-        for (i, q) in history.into_iter().enumerate() {
-            let query = q.clone();
-            list = list.child(
-                row(("search-hist", i).into())
-                    .when(self.search_hist_sel == Some(i), |d| d.bg(p.selection))
-                    .child(Icon::new(L::Clock).size(px(14.)).text_color(p.text_secondary))
-                    .child(div().overflow_hidden().text_ellipsis().whitespace_nowrap().child(q))
-                    .on_mouse_down(
-                        MouseButton::Left,
-                        cx.listener(move |this, _, window, cx| {
-                            cx.stop_propagation();
+        let (saved, history, docs, ocr) = {
+            let s = cx.global::<crate::settings::Settings>();
+            (s.saved_searches.clone(), s.search_history.clone(), s.search_contents_documents, s.search_contents_ocr)
+        };
+        let row = |id: ElementId| {
+            h_flex().id(id).mx_1().px_2().min_h(px(28.)).gap_2().items_center().rounded(theme::RADIUS_SM).text_sm().hover(|s| s.bg(p.hover)).cursor_pointer()
+        };
+        let header = |text: String| div().px_3().pt_2().pb_1().text_xs().text_color(p.text_secondary).child(text);
+        let mut list = v_flex()
+            .absolute()
+            .top(px(38.))
+            .left_0()
+            .right_0()
+            .py_1()
+            .rounded(theme::RADIUS)
+            .bg(p.card_bg)
+            .border_1()
+            .border_color(p.border)
+            .shadow_lg()
+            .max_h(px(460.))
+            .overflow_y_scrollbar();
+        // saved searches: one click runs one again, the X forgets it
+        if !saved.is_empty() {
+            list = list.child(header(t!("Gespeicherte Suchen").to_string()));
+            for (i, q) in saved.iter().take(15).enumerate() {
+                let query = q.clone();
+                let remove = q.clone();
+                list = list.child(
+                    row(("saved-search", i).into())
+                        .child(Icon::new(L::Star).size(px(14.)).text_color(p.accent))
+                        .child(div().flex_1().min_w_0().overflow_hidden().text_ellipsis().whitespace_nowrap().child(q.clone()))
+                        .child(
+                            div()
+                                .id(("saved-search-x", i))
+                                .size(px(22.))
+                                .flex_shrink_0()
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .rounded(theme::RADIUS_SM)
+                                .hover(|s| s.bg(p.pressed))
+                                .child(Icon::new(L::X).size(px(12.)).text_color(p.text_secondary))
+                                .tooltip(|w, cx| {
+                                    gpui_kit::component::tooltip::Tooltip::new(t!("Gespeicherte Suche entfernen")).build(w, cx)
+                                })
+                                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                .on_click(cx.listener(move |this, _, _, cx| {
+                                    cx.stop_propagation();
+                                    crate::settings::update(cx, |s| s.saved_searches.retain(|x| x != &remove));
+                                    this.search_hist_sel = None;
+                                    cx.notify();
+                                })),
+                        )
+                        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                        .on_click(cx.listener(move |this, _, window, cx| {
                             this.search.update(cx, |s, cx| s.set_value(query.clone(), window, cx));
                             this.run_search(query.clone(), window, cx);
                             cx.notify();
-                        }),
-                    ),
+                        })),
+                );
+            }
+        }
+        {
+            if !history.is_empty() {
+                list = list.child(header(t!("Letzte Suchen").to_string()));
+                let clear_sel = self.search_hist_sel == Some(history.len());
+                for (i, q) in history.into_iter().enumerate() {
+                    let query = q.clone();
+                    list = list.child(
+                        row(("search-hist", i).into())
+                            .when(self.search_hist_sel == Some(i), |d| d.bg(p.selection))
+                            .child(Icon::new(L::Clock).size(px(14.)).text_color(p.text_secondary))
+                            .child(div().overflow_hidden().text_ellipsis().whitespace_nowrap().child(q))
+                            .on_mouse_down(
+                                MouseButton::Left,
+                                cx.listener(move |this, _, window, cx| {
+                                    cx.stop_propagation();
+                                    this.search.update(cx, |s, cx| s.set_value(query.clone(), window, cx));
+                                    this.run_search(query.clone(), window, cx);
+                                    cx.notify();
+                                }),
+                            ),
+                    );
+                }
+                list = list.child(
+                    row("search-hist-clear".into())
+                        .when(clear_sel, |d| d.bg(p.selection))
+                        .text_color(p.text_secondary)
+                        .child(Icon::new(L::Trash).size(px(14.)))
+                        .child(t!("Önceki aramaları temizle"))
+                        .on_mouse_down(
+                            MouseButton::Left,
+                            cx.listener(|this, _, _, cx| {
+                                cx.stop_propagation();
+                                this.search_hist_sel = None;
+                                crate::settings::update(cx, |s| s.search_history.clear());
+                                cx.notify();
+                            }),
+                        ),
+                );
+            }
+            // content search: the words inside files, and its two readers
+            list = list.child(header(t!("Inhaltssuche").to_string()));
+            list = list.child(
+                row("search-content-hint".into())
+                    .child(Icon::new(L::Search).size(px(14.)).text_color(p.text_secondary))
+                    .child(div().flex_1().min_w_0().overflow_hidden().text_ellipsis().whitespace_nowrap().child(t!("Im Dateiinhalt suchen (inhalt:…)")))
+                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(cx.listener(|this, _, window, cx| {
+                        this.search.update(cx, |s, cx| s.set_value("inhalt:", window, cx));
+                        this.search.update(cx, |s, cx| s.focus(window, cx));
+                        this.search_hist_sel = None;
+                        cx.notify();
+                    })),
+            );
+            let toggle = |id: ElementId, on: bool| {
+                h_flex()
+                    .id(id)
+                    .mx_1()
+                    .px_2()
+                    .min_h(px(28.))
+                    .gap_2()
+                    .items_center()
+                    .rounded(theme::RADIUS_SM)
+                    .text_sm()
+                    .hover(|s| s.bg(p.hover))
+                    .cursor_pointer()
+                    .child(if on {
+                        Icon::new(L::Check).size(px(14.)).text_color(p.accent).into_any_element()
+                    } else {
+                        div().size(px(12.)).flex_shrink_0().rounded(px(3.)).border_1().border_color(p.border).into_any_element()
+                    })
+            };
+            list = list.child(
+                toggle("search-content-docs".into(), docs)
+                    .child(div().flex_1().min_w_0().child(t!("Auch Office-Dokumente lesen (DOCX, XLSX, PPTX, ODF, RTF, HTML)")))
+                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(cx.listener(|_, _, _, cx| {
+                        crate::settings::update(cx, |s| s.search_contents_documents = !s.search_contents_documents);
+                        cx.notify();
+                    })),
+            );
+            list = list.child(
+                toggle("search-content-ocr".into(), ocr)
+                    .child(div().flex_1().min_w_0().child(t!("Auch Text in Bildern lesen (Windows OCR, langsam)")))
+                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(cx.listener(|_, _, _, cx| {
+                        crate::settings::update(cx, |s| s.search_contents_ocr = !s.search_contents_ocr);
+                        cx.notify();
+                    })),
             );
         }
-        list = list.child(
-            row("search-hist-clear".into())
-                .when(clear_sel, |d| d.bg(p.selection))
-                .text_color(p.text_secondary)
-                .child(Icon::new(L::Trash).size(px(14.)))
-                .child(t!("Önceki aramaları temizle"))
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|this, _, _, cx| {
-                        cx.stop_propagation();
-                        this.search_hist_sel = None;
-                        crate::settings::update(cx, |s| s.search_history.clear());
-                        cx.notify();
-                    }),
-                ),
-        );
         Some(deferred(list).with_priority(2).into_any_element())
     }
 
@@ -5900,7 +6047,54 @@ impl Workspace {
 
     /// Navigation row: back / forward / up / refresh, the Omnibar (one box for path, search and
     /// commands, like Files) and the Status Center button.
-    fn render_toolbar(&mut self, p: &Palette, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    /// The assistant's button in the navigation row: a violet-to-pink pill with the
+    /// sparkle, `AI` and the `?` of its shortcut. It opens and closes the panel.
+    fn ai_button(&self, p: &Palette, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let enabled = matches!(self.active_tab().read(cx).location(), Location::Path(_));
+        let open = crate::ai::panel::is_open(window, cx);
+        let label = if enabled { tooltip_text("ai") } else { t!("Öffnen Sie einen Ordner, um Filewarden zu fragen.") };
+        div()
+            .id("fw-ai")
+            .role(Role::Button)
+            .aria_label(accessible_name(label))
+            .tooltip(move |w, cx| gpui_kit::component::tooltip::Tooltip::new(label).build(w, cx))
+            .flex_shrink_0()
+            .h(px(26.))
+            .px_2()
+            .ml_1()
+            .flex()
+            .items_center()
+            .gap(px(5.))
+            .rounded_full()
+            .bg(linear_gradient(
+                120.,
+                linear_color_stop(gpui_kit::rgb(0x7C3AED), 0.),
+                linear_color_stop(gpui_kit::rgb(0xDB2777), 1.),
+            ))
+            .text_color(gpui_kit::white())
+            .shadow_sm()
+            .when(enabled, |d| {
+                d.cursor_pointer()
+                    .hover(|s| s.shadow_md().opacity(0.94))
+                    .active(|s| s.opacity(0.84))
+                    .on_click(cx.listener(move |this, _, window, cx| {
+                        if open {
+                            crate::ai::panel::close(window, cx);
+                            return;
+                        }
+                        let view = this.active_tab().clone();
+                        crate::ai::panel::open(view, None, window, cx);
+                    }))
+            })
+            .when(!enabled, |d| d.opacity(0.55))
+            .child(Icon::new(L::Sparkles).size(px(13.)).text_color(gpui_kit::white()))
+            .child(div().text_xs().font_weight(FontWeight::BOLD).child("AI"))
+            .child(div().w(px(1.)).h(px(11.)).bg(gpui_kit::white().opacity(0.4)))
+            .child(div().text_xs().font_weight(FontWeight::SEMIBOLD).child("?"))
+            .into_any_element()
+    }
+
+    fn render_toolbar(&mut self, p: &Palette, window: &Window, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let popups_open = self.popups_open(cx);
         let explorer_look = cx.global::<crate::settings::Settings>().windows_file_explorer_theme;
         let tab = self.active_tab().read(cx);
@@ -5912,9 +6106,14 @@ impl Workspace {
         // comes back and a small chip keeps the active query visible (and clearable).
         let searching = self.search_mode;
         let live_query = self.search.read(cx).value().to_string();
+        let saved_here = cx
+            .global::<crate::settings::Settings>()
+            .saved_searches
+            .iter()
+            .any(|q| q.eq_ignore_ascii_case(live_query.trim()) && !live_query.trim().is_empty());
         let active_query: Option<String> = match &loc {
             Location::Search { query, .. } => Some(query.clone()),
-            _ => (!live_query.is_empty()).then_some(live_query),
+            _ => (!live_query.is_empty()).then(|| live_query.clone()),
         };
 
         let suggestions = if self.search_mode { self.render_search_history(p, cx) } else { self.render_suggestions(p, cx) };
@@ -6041,6 +6240,13 @@ impl Workspace {
             .child(div().w(px(1.)).h(px(18.)).mx_1().bg(p.divider))
             // (issue 736: while searching, the globe widens the scope to every indexed drive —
             // the scope a search on Home already has; the chip of a live everywhere-search is the same thing)
+            .when(searching && !live_query.trim().is_empty(), |d| {
+                d.child(mode_btn("omni-save-search", L::Star, saved_here, "Suche merken", cx, |this, _, cx| {
+                    let q = this.search.read(cx).value().trim().to_string();
+                    crate::settings::update(cx, |s| remember_saved(&mut s.saved_searches, &q));
+                    cx.notify();
+                }))
+            })
             .when(searching, |d| {
                 d.child(mode_btn("omni-scope", L::Network, self.search_everywhere, "Her yerde ara", cx, |this, _, cx| {
                     this.search_everywhere = !this.search_everywhere;
@@ -6082,6 +6288,7 @@ impl Workspace {
             .child(self.nav_button("up", L::ArrowUp, can_up, p, cx, |this, window, cx| this.nav_history(window, cx, |v, cx| v.up(cx))))
             .child(self.nav_button("refresh", L::RotateCw, true, p, cx, |this, _, cx| this.with_tab(cx, |v, cx| v.refresh(cx))))
             .child(omnibar)
+            .when(self.picker.is_none(), |d| d.child(self.ai_button(p, window, cx)))
             .child(crate::status_center::render_button(&self.ops, p, cx))
             // Settings as a button of its own (in place of the sidebar's row, when asked for): beside the Status Center, in the row
             // that every page has. On the command bar it was gone wherever the bar is not drawn (Home, the Recycle Bin, Settings
@@ -8106,11 +8313,14 @@ impl Workspace {
         };
         let dur_enabled = cx.global::<crate::settings::Settings>().statusbar_media_duration;
         self.active_tab().update(cx, |tab, cx| tab.sync_selection_duration(in_folder && dur_enabled, cx));
+        let stop_tab = self.active_tab().clone();
         let tab = self.active_tab().read(cx);
         let count = tab.item_count();
         let (sel, sel_size, has_dir) = tab.selection_summary();
         let sel_dur = if dur_enabled { tab.selection_duration() } else { None };
         let loading = tab.loading;
+        let content = tab.content_report;
+        let search_location = matches!(tab.location(), Location::Search { .. });
         let ms = tab.load_ms;
         let git = tab.git.clone();
         // Settings → Developer tools → "Open in editor" button
@@ -8174,7 +8384,32 @@ impl Workspace {
                 // a search says which step it is on (issue 67)
                 let text = tab.search_stage.map_or_else(|| t!("Yükleniyor…").to_string(), |s| s.text().to_string());
                 left = left.child(text);
+                if search_location {
+                    let stop = stop_tab.clone();
+                    left = left.child(
+                        div()
+                            .id("stop-search")
+                            .p_1()
+                            .rounded(theme::RADIUS_SM)
+                            .cursor_pointer()
+                            .hover(|s| s.bg(p.hover).text_color(p.text))
+                            .tooltip(|w, cx| gpui_kit::component::tooltip::Tooltip::new(t!("Suche beenden")).build(w, cx))
+                            .child(Icon::new(L::X).size(px(12.)))
+                            .on_click(move |_, _, cx| {
+                                stop.update(cx, |v, cx| v.stop_search(cx));
+                            }),
+                    );
+                }
                 busy = true;
+            }
+            // a content search says what it has read so far, and that the cap cut it short
+            if let Some((scanned, hits, truncated)) = content {
+                let mut text = format!("{} · {}: {} · {}: {}", t!("Inhaltssuche"), t!("Dateien geprüft"), scanned, t!("Treffer"), hits);
+                if truncated {
+                    text.push_str(" · ");
+                    text.push_str(t!("unvollständig"));
+                }
+                left = left.child(div().text_color(p.text_secondary).child(text));
             }
             // values being read for a sort or grouping by a property column
             if let Some(s) = tab.prop_status() {
@@ -8765,6 +9000,7 @@ fn tooltip_text(id: &str) -> &'static str {
         "up" => t!("Üst klasör  (Alt+↑)"),
         "refresh" => t!("Yenile  (F5)"),
         "settings" => t!("Ayarlar"),
+        "ai" => t!("Filewarden: sor  (?)"),
         "hidden" => t!("Gizli öğeleri göster/gizle  (Ctrl+H)"),
         "terminal" => t!("Terminalde aç"),
         "terminaladmin" => t!("Terminalde yönetici olarak aç"),
@@ -9613,7 +9849,7 @@ impl Render for Workspace {
             tab_claimed: self.tab_lens_claimed,
             plus_claimed: self.plus_lens_claimed,
         };
-        let toolbar = self.render_toolbar(&p, cx);
+        let toolbar = self.render_toolbar(&p, window, cx);
         let bookmarks_bar = self.render_bookmarks_bar(&p, window, cx);
         // the command bar acts on the tab's list: not in Settings, nor on Home's shelves…
         // (the Windows look keeps it on Home too by default, greyed out as Explorer's is: it went away and the page jumped up,
@@ -9850,7 +10086,7 @@ impl Render for Workspace {
         });
         // Taskbar title follows the active folder. With a plain hyphen, as Windows' own titles have ("Downloads - File Explorer");
         // the em dash was the odd one out on the taskbar and in Alt+Tab (discussion 861).
-        let title = format!("{} - rustyfiles", self.active_tab().read(cx).title(cx));
+        let title = format!("{} - Filewarden", self.active_tab().read(cx).title(cx));
         if title != self.last_title {
             window.set_window_title(&title);
             self.last_title = title;
@@ -10030,7 +10266,11 @@ impl Render for Workspace {
         // the hosted preview handler is a separate window: hide it whenever something of ours
         // could be under it (pane closed, a dialog or the Status Center open, palette, bulk rename)
         let overlay_open = crate::prompt::current(window, cx).is_some() || crate::conflict_dialog::current(window, cx).is_some() || self.ops.read(cx).open || self.palette.is_some() || self.quick_jump.is_some() || self.bulk.is_some() || crate::organizer::is_open(window, cx) || crate::prop_chooser::is_open(window, cx) || crate::torrent_choice::is_open(window, cx);
-        let covered = !pane_shown || overlay_open || self.quick_look.is_some();
+        // The assistant is an overlay at the right edge and full height: it covers the preview
+        // pane (at the right or at the bottom), and the pane's hosted window would otherwise
+        // float above the panel.
+        let ai_open = crate::ai::panel::is_open(window, cx);
+        let covered = !pane_shown || overlay_open || self.quick_look.is_some() || ai_open;
         self.preview.update(cx, |pv, _| pv.set_occluded(covered));
         // the window the shell engine's questions belong to (issue 187: they opened behind it)
         if window.is_window_active() {
@@ -10061,7 +10301,7 @@ impl Render for Workspace {
         }
         let quick_look_layer = self.quick_look.clone().map(|ql| {
             ql.update(cx, |pv, cx| {
-                pv.set_occluded(overlay_open);
+                pv.set_occluded(overlay_open || ai_open);
                 pv.set_target(ql_target, cx);
             });
             div()
@@ -10613,6 +10853,9 @@ impl Render for Workspace {
             .children(quick_look_layer)
             .children(self.palette.clone())
             .children(self.quick_jump.clone())
+            // The assistant sits above the file list but under every dialog and menu
+            // (a prompt on the right must not be painted over by the panel).
+            .children(crate::ai::panel::overlay(window, cx))
             .children(crate::fluent_menu::current(window, cx))
             .children(crate::prompt::current(window, cx))
             .children(crate::prop_chooser::overlay(window, cx))

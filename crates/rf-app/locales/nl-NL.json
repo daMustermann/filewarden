@@ -642,7 +642,6 @@
  "44eefb21": "Specifieke pagina's",
  "8abfda23": "Wordt geopend wanneer \"Specifieke pagina's openen\" is geselecteerd.",
  "105a7f91": "Momenteel geopende tabbladen gebruiken",
- "76ce6444": "Altijd overschakelen naar het nieuw geopende tabblad",
  "714b676f": "Dubbele panelen",
  "abb07624": "Nieuwe tabbladen openen in dubbel paneel",
  "6b2a49a2": "Oriëntatie van dubbel paneel",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Suggesties",
  "7e7497ff": "Een suggestie van één regel onderaan het venster wanneer die zou helpen: elk één keer, hoogstens één per dag",
  "19595131": "Snelkoppelingen hier maken",
- "390404ff": "Windows-pictogrammen in de zijbalk",
- "523f5292": "Pictogrammen van Windows Verkenner in de rijen van de zijbalk",
  "2fd3de4f": "Klik op een opdracht en druk op de nieuwe toetsen om een sneltoets te wijzigen (Esc: annuleren, Delete: geen sneltoets). ↺ herstelt de standaard.",
  "dd1f0ca0": "Het pictogram van de app op miniaturen",
  "a3f1d4dd": "In het raster het kleine pictogram van de app die het bestand opent, in de hoek van de miniatuur",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Mappen die elders worden geopend",
  "6391aa62": "Win+E, het bureaublad, mappen die in plaats van Verkenner en andere programma's worden geopend: ze openen in een nieuw tabblad van het open venster, of in een eigen venster.",
  "1208ad41": "Eén balk bij een gemaximaliseerd venster",
- "3b7db618": "Altijd één balk",
- "73e85597": "Met één balk vormen de drie eilanden samen één balk over het hele scherm: alleen wanneer een venster is gemaximaliseerd, of altijd. Hoe de balk eruitziet, komt van \"Achtergrond van het Dock bij maximaliseren\". Dit werkt terwijl \"Voorkomen dat vensters onder de Dock komen\" aan staat, en de balk verbergt zich nog steeds in volledig scherm en wanneer hij automatisch verborgen is."
+ "3b7db618": "Altijd één balk"
 }

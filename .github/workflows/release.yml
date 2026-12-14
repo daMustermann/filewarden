@@ -62,7 +62,7 @@ jobs:
         run: |
           New-Item -ItemType Directory ${{ matrix.dir }} | Out-Null
           $a = '${{ matrix.out }}'
-          Copy-Item "$a/rustyfiles.exe", "$a/directlook.exe", "$a/rustyfiles-shellguard.exe", "$a/rustyfiles-elevated.exe", "$a/rustyfiles-launcher.exe", "$a/rustyfiles_dialog.dll", LICENSE ${{ matrix.dir }}
+          Copy-Item "$a/filewarden.exe", "$a/directlook.exe", "$a/rustyfiles-shellguard.exe", "$a/rustyfiles-elevated.exe", "$a/rustyfiles-launcher.exe", "$a/rustyfiles_dialog.dll", LICENSE ${{ matrix.dir }}
       - name: Upload
         # v7.0.2, pinned to its commit
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -171,7 +171,7 @@ jobs:
       - name: Pack
         # (--signTemplate: Velopack hands every file it would sign to scripts/vpk-sign.ps1, which puts our launcher in place of its
         # stub, the file antivirus engines flag; issues 1200 and 1507)
-        run: vpk pack -u rustyfiles -v ${{ steps.v.outputs.version }} -p publish -e rustyfiles.exe --packTitle rustyfiles --packAuthors "Özer Güzel" -i crates/rf-app/assets/rustyfiles.ico -s crates/rf-app/assets/splash.gif --splashProgressColor "#ff6a1a" --signParallel 1 --signTemplate "powershell -NoProfile -ExecutionPolicy Bypass -File ${{ github.workspace }}/scripts/vpk-sign.ps1 ${{ github.workspace }}/launcher/x64/rustyfiles-launcher.exe {{file}}"
+        run: vpk pack -u filewarden -v ${{ steps.v.outputs.version }} -p publish -e filewarden.exe --packTitle Filewarden --packAuthors "Özer Güzel" -i crates/rf-app/assets/rustyfiles.ico -s crates/rf-app/assets/splash.gif --splashProgressColor "#ff6a1a" --signParallel 1 --signTemplate "powershell -NoProfile -ExecutionPolicy Bypass -File ${{ github.workspace }}/scripts/vpk-sign.ps1 ${{ github.workspace }}/launcher/x64/rustyfiles-launcher.exe {{file}}"
       # ARM64 is a Velopack channel of its own, win-arm64 (x64 stays on the default channel, win, that installed copies already
       # follow). An installed copy updates from the channel it was packed with, so each architecture only ever takes its own build.
       # Its files (rustyfiles-win-arm64-Setup.exe, releases.win-arm64.json, ...) are packed into Releases-arm64 and go into the
@@ -181,21 +181,21 @@ jobs:
         # (there is none before the first release with ARM64: that one is packed without a delta)
         run: vpk download github -c win-arm64 -o Releases-arm64 --repoUrl https://github.com/${{ github.repository }} --token ${{ github.token }} ${{ steps.v.outputs.pre == 'true' && '--pre' || '' }}
       - name: Pack (ARM64)
-        run: vpk pack -u rustyfiles -v ${{ steps.v.outputs.version }} -r win-arm64 -c win-arm64 -o Releases-arm64 -p publish-arm64 -e rustyfiles.exe --packTitle rustyfiles --packAuthors "Özer Güzel" -i crates/rf-app/assets/rustyfiles.ico -s crates/rf-app/assets/splash.gif --splashProgressColor "#ff6a1a" --signParallel 1 --signTemplate "powershell -NoProfile -ExecutionPolicy Bypass -File ${{ github.workspace }}/scripts/vpk-sign.ps1 ${{ github.workspace }}/launcher/arm64/rustyfiles-launcher.exe {{file}}"
+        run: vpk pack -u filewarden -v ${{ steps.v.outputs.version }} -r win-arm64 -c win-arm64 -o Releases-arm64 -p publish-arm64 -e filewarden.exe --packTitle Filewarden --packAuthors "Özer Güzel" -i crates/rf-app/assets/rustyfiles.ico -s crates/rf-app/assets/splash.gif --splashProgressColor "#ff6a1a" --signParallel 1 --signTemplate "powershell -NoProfile -ExecutionPolicy Bypass -File ${{ github.workspace }}/scripts/vpk-sign.ps1 ${{ github.workspace }}/launcher/arm64/rustyfiles-launcher.exe {{file}}"
       - name: Check that our launcher was packed
-        # nothing goes out with Velopack's stub by mistake: the portable zips' root rustyfiles.exe must be our launcher
+        # nothing goes out with Velopack's stub by mistake: the portable zips' root filewarden.exe must be our launcher
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           foreach ($pair in @(@('Releases/rustyfiles-win-Portable.zip', 'launcher/x64/rustyfiles-launcher.exe'), @('Releases-arm64/rustyfiles-win-arm64-Portable.zip', 'launcher/arm64/rustyfiles-launcher.exe'))) {
             $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $pair[0]))
-            $e = $z.Entries | Where-Object FullName -eq 'rustyfiles.exe'
+            $e = $z.Entries | Where-Object FullName -eq 'filewarden.exe'
             $tmp = New-TemporaryFile
             [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $tmp.FullName, $true)
             $z.Dispose()
             $a = (Get-FileHash $tmp.FullName).Hash; $b = (Get-FileHash $pair[1]).Hash
-            if ($a -ne $b) { throw "$($pair[0]): the root rustyfiles.exe is not our launcher" }
-            Write-Host "$($pair[0]): root rustyfiles.exe is our launcher"
+            if ($a -ne $b) { throw "$($pair[0]): the root filewarden.exe is not our launcher" }
+            Write-Host "$($pair[0]): root filewarden.exe is our launcher"
           }
       # The installers are signed after packing (.signpath/installers.xml), as Velopack's own signing does it.
       - name: Stage installers for signing

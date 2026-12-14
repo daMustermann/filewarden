@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/rf-core", "crates/rf-win", "crates/rf-glass", "crates/rf-linux", "crates/rf-app", "crates/rf-nearby", "crates/rf-archive", "crates/rf-dialog", "crates/rf-shellguard", "crates/rf-elevate", "crates/rf-launcher", "crates/rf-player", "crates/rustdecoder", "crates/rf-jxl", "crates/rf-convert", "tools/gpustress"]
+members = ["crates/rf-core", "crates/rf-win", "crates/rf-glass", "crates/rf-linux", "crates/rf-app", "crates/rf-nearby", "crates/rf-archive", "crates/rf-dialog", "crates/rf-shellguard", "crates/rf-elevate", "crates/rf-launcher", "crates/rf-player", "crates/rustdecoder", "crates/rf-jxl", "crates/rf-convert", "crates/rf-ai", "crates/rf-agent", "tools/gpustress"]
 # The macOS app (Swift in macos/, its Rust bridge in crates/rf-mac) is built on the Mac only, as a workspace of its own.
 exclude = ["crates/rf-mac", "macos", "vendor/velopack"]
 
@@ -13,6 +13,8 @@ publish = false
 [workspace.dependencies]
 rf-core = { path = "crates/rf-core" }
 rf-win = { path = "crates/rf-win" }
+rf-ai = { path = "crates/rf-ai" }
+rf-agent = { path = "crates/rf-agent" }
 rf-glass = { path = "crates/rf-glass" }
 libc = "0.2"
 rf-player = { path = "crates/rf-player" }
@@ -209,7 +211,7 @@ debug = false
 # Iterating on optimized builds: release without LTO, incremental. A one-line change in rf-app
 # took 144 s with --release (thin LTO links the two exes) against ~10 s in dev (measured by the
 # rustbuilder session). Speed numbers and published builds still come from --release.
-#   cargo build --profile fast -p rf-app   →   target/fast/rustyfiles.exe
+#   cargo build --profile fast -p rf-app   →   target/fast/filewarden.exe
 [profile.fast]
 inherits = "release"
 lto = false

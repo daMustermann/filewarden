@@ -642,7 +642,6 @@
  "44eefb21": "Faqe specifike",
  "8abfda23": "Hapet kur zgjidhet \"Hap faqe specifike\".",
  "105a7f91": "Përdor skedat e hapura aktualisht",
- "76ce6444": "Kalo gjithmonë te skeda e sapohapur",
  "714b676f": "Paneli i dyfishtë",
  "abb07624": "Hap skedat e reja në panel të dyfishtë",
  "6b2a49a2": "Orientimi i panelit të dyfishtë",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Sugjerimet",
  "7e7497ff": "Një sugjerim me një rresht në fund të dritares kur do të ndihmonte: çdo sugjerim një herë, jo më shumë se një në ditë",
  "19595131": "Krijo shkurtore këtu",
- "390404ff": "Ikonat e Windows në panelin anësor",
- "523f5292": "Ikonat e File Explorer të Windows te rreshtat e panelit anësor",
  "2fd3de4f": "Për të ndryshuar një shkurtore, klikoni një komandë dhe shtypni tastet e reja (Esc: anulo, Delete: pa shkurtore). ↺ rikthen parazgjedhjen.",
  "dd1f0ca0": "Ikona e aplikacionit mbi miniaturat",
  "a3f1d4dd": "Në rrjet, ikona e vogël e aplikacionit që e hap skedarin, në qoshen e miniaturës së tij",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Dosjet e hapura nga diku tjetër",
  "6391aa62": "Win+E, desktopi, dosjet e hapura në vend të Explorer dhe të programeve të tjera: hapen në një skedë të re të dritares së hapur, ose në një dritare të veten.",
  "1208ad41": "Një shirit kur dritarja është maksimizuar",
- "3b7db618": "Gjithmonë një shirit",
- "73e85597": "Me një shirit, tre ishujt bashkohen në një shirit të vetëm në gjithë ekranin: vetëm kur një dritare është maksimizuar, ose gjithmonë. Pamja e shiritit vjen nga \"Sfondi i Dock kur është maksimizuar\". Funksionon kur \"Mos lejo që dritaret të futen nën Dock\" është e ndezur, dhe fshihet edhe në ekran të plotë dhe kur Dock-u fshihet automatikisht."
+ "3b7db618": "Gjithmonë një shirit"
 }

@@ -1,0 +1,13 @@
+[package]
+name = "rf-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Filewarden's OpenAI-compatible client: chat, streaming, tool calls, images."
+
+[dependencies]
+serde_json.workspace = true
+ureq = "3.5"
+
+[dev-dependencies]

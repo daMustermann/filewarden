@@ -642,7 +642,6 @@
  "44eefb21": "Páginas específicas",
  "8abfda23": "Abre quando \"Abrir páginas específicas\" está selecionado.",
  "105a7f91": "Usar as abas abertas no momento",
- "76ce6444": "Sempre mudar para a aba recém-aberta",
  "714b676f": "Painel duplo",
  "abb07624": "Abrir novas abas em painel duplo",
  "6b2a49a2": "Orientação do painel duplo",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Sugestões",
  "7e7497ff": "Uma sugestão de uma linha no rodapé da janela quando ajudar: cada uma uma vez, no máximo uma por dia",
  "19595131": "Criar atalhos aqui",
- "390404ff": "Ícones do Windows na barra lateral",
- "523f5292": "Ícones do Explorador de Arquivos do Windows nas linhas da barra lateral",
  "2fd3de4f": "Para alterar um atalho, clique em um comando e pressione as novas teclas (Esc: cancelar, Delete: sem atalho). ↺ restaura o padrão.",
  "dd1f0ca0": "O ícone do aplicativo nas miniaturas",
  "a3f1d4dd": "Na grade, o pequeno ícone do aplicativo que abre o arquivo, no canto da miniatura",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Pastas abertas de outro lugar",
  "6391aa62": "Win+E, a área de trabalho, pastas abertas no lugar do Explorador e de outros programas: elas abrem em uma nova guia da janela aberta ou em uma janela própria.",
  "1208ad41": "Uma barra com a janela maximizada",
- "3b7db618": "Sempre uma barra",
- "73e85597": "Com uma barra, as três ilhas se unem em uma única barra em toda a largura da tela: apenas quando uma janela está maximizada, ou sempre. A aparência da barra vem de \"Plano de fundo do Dock quando maximizado\". Funciona enquanto \"Impedir que janelas fiquem sob o Dock\" está ativado, e ainda se oculta em tela cheia e quando o Dock está oculto automaticamente."
+ "3b7db618": "Sempre uma barra"
 }

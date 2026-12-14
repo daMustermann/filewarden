@@ -642,7 +642,6 @@
  "44eefb21": "Páginas específicas",
  "8abfda23": "Se abre cuando se selecciona «Abrir páginas específicas».",
  "105a7f91": "Usar las pestañas abiertas actualmente",
- "76ce6444": "Cambiar siempre a la pestaña recién abierta",
  "714b676f": "Panel dual",
  "abb07624": "Abrir pestañas nuevas en panel dual",
  "6b2a49a2": "Orientación del panel dual",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Sugerencias",
  "7e7497ff": "Una sugerencia de una línea al pie de la ventana cuando puede ayudar: cada una una vez, como máximo una al día",
  "19595131": "Crear accesos directos aquí",
- "390404ff": "Iconos de Windows en la barra lateral",
- "523f5292": "Iconos del Explorador de archivos de Windows en las filas de la barra lateral",
  "2fd3de4f": "Para cambiar un atajo, haga clic en un comando y presione las teclas nuevas (Esc: cancelar, Supr: sin atajo). ↺ restaura el predeterminado.",
  "dd1f0ca0": "El icono de la aplicación en las miniaturas",
  "a3f1d4dd": "En la cuadrícula, el icono pequeño de la aplicación que abre el archivo, en la esquina de su miniatura",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Carpetas abiertas desde otros lugares",
  "6391aa62": "Win+E, el escritorio, las carpetas abiertas en lugar del Explorador y otros programas: se abren en una pestaña nueva de la ventana abierta o en una ventana propia.",
  "1208ad41": "Una barra mientras una ventana está maximizada",
- "3b7db618": "Siempre una barra",
- "73e85597": "Con una barra, las tres islas se unen en una sola barra a lo ancho de la pantalla: solo mientras una ventana está maximizada, o siempre. El aspecto de la barra depende de \"Fondo del Dock al maximizar\". Funciona mientras \"Evitar que las ventanas queden debajo del Dock\" está activado, y sigue ocultándose en pantalla completa y cuando se oculta automáticamente."
+ "3b7db618": "Siempre una barra"
 }

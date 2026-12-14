@@ -41,12 +41,24 @@ pub fn store_update_available() -> anyhow::Result<bool> {
 /// changes with every Store update, and other programs may not start an exe there by its path. Anything else: `exe` itself.
 pub fn launch_path(exe: &std::path::Path) -> std::path::PathBuf {
     if is_packaged()
-        && let Some(alias) = std::env::var_os("LOCALAPPDATA").map(|d| std::path::PathBuf::from(d).join("Microsoft").join("WindowsApps").join("rustyfiles.exe"))
+        && let Some(alias) = std::env::var_os("LOCALAPPDATA").map(|d| std::path::PathBuf::from(d).join("Microsoft").join("WindowsApps").join("filewarden.exe"))
         && alias.exists()
     {
         return alias;
     }
     exe.to_path_buf()
+}
+
+/// The file manager's program beside the running one: `filewarden.exe`, or the old
+/// `rustyfiles.exe` of a build from before the rename.
+pub fn main_exe_beside_current() -> Option<std::path::PathBuf> {
+    let me = std::env::current_exe().ok()?;
+    let dir = me.parent()?;
+    ["filewarden.exe", "rustyfiles.exe"]
+        .iter()
+        .map(|n| dir.join(n))
+        .find(|p| p.is_file())
+        .or_else(|| Some(dir.join("filewarden.exe")))
 }
 
 /// [`full_name`] is some: asked once, a process does not change package.

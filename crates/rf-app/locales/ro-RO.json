@@ -642,7 +642,6 @@
  "44eefb21": "Pagini specifice",
  "8abfda23": "Se deschide când „Deschidere pagini specifice” este selectat.",
  "105a7f91": "Folosire file deschise în prezent",
- "76ce6444": "Comutare mereu la fila nou deschisă",
  "714b676f": "Panou dublu",
  "abb07624": "Deschidere file noi în panou dublu",
  "6b2a49a2": "Orientare panou dublu",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Sugestii",
  "7e7497ff": "O sugestie pe un rând la baza ferestrei, când ar ajuta: fiecare o dată, cel mult una pe zi",
  "19595131": "Creează comenzi rapide aici",
- "390404ff": "Pictogramele Windows din bara laterală",
- "523f5292": "Pictogramele Explorerului de fișiere Windows de pe rândurile barei laterale",
  "2fd3de4f": "Pentru a schimba o scurtătură, faceți clic pe o comandă și apăsați tastele noi (Esc: anulare, Delete: fără scurtătură). ↺ restabilește valoarea implicită.",
  "dd1f0ca0": "Pictograma aplicației de pe miniaturi",
  "a3f1d4dd": "În grilă, pictograma mică a aplicației care deschide fișierul, în colțul miniaturii sale",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Dosare deschise din alte locuri",
  "6391aa62": "Win+E, desktopul, dosarele deschise în locul Exploratorului și în alte programe: se deschid într-o filă nouă a ferestrei deschise sau într-o fereastră proprie.",
  "1208ad41": "O singură bară cât timp o fereastră este maximizată",
- "3b7db618": "Întotdeauna o singură bară",
- "73e85597": "Cu o singură bară, cele trei insule se unesc într-o singură bară pe toată lățimea ecranului: doar cât timp o fereastră este maximizată sau mereu. Aspectul barei depinde de „Fundal Dock la maximizare”. Funcționează cât timp „Împiedică ferestrele să intre sub Dock” este activată și tot se ascunde în ecranul complet și când Dock-ul este ascuns automat."
+ "3b7db618": "Întotdeauna o singură bară"
 }

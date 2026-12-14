@@ -3859,12 +3859,6 @@
   "en": "Use currently open tabs"
  },
  {
-  "id": "76ce6444",
-  "key": "Her zaman yeni açılan sekmeye geç",
-  "tr": "Her zaman yeni açılan sekmeye geç",
-  "en": "Always switch to the newly opened tab"
- },
- {
   "id": "714b676f",
   "key": "Çift bölme",
   "tr": "Çift bölme",
@@ -17123,18 +17117,6 @@
   "en": "Create shortcuts here"
  },
  {
-  "id": "390404ff",
-  "key": "Kenar çubuğunda Windows simgeleri",
-  "tr": "Kenar çubuğunda Windows simgeleri",
-  "en": "Windows icons in the sidebar"
- },
- {
-  "id": "523f5292",
-  "key": "Kenar çubuğunun satırlarında Windows Dosya Gezgini'nin simgeleri",
-  "tr": "Kenar çubuğunun satırlarında Windows Dosya Gezgini'nin simgeleri",
-  "en": "Windows File Explorer's icons on the sidebar's rows"
- },
- {
   "id": "2fd3de4f",
   "key": "Değiştirmek için bir komuta tıklayıp yeni tuşlara basın (Esc: vazgeç, Delete: kısayolu kaldırır). ↺ varsayılana döndürür.",
   "tr": "Değiştirmek için bir komuta tıklayıp yeni tuşlara basın (Esc: vazgeç, Delete: kısayolu kaldırır). ↺ varsayılana döndürür.",
@@ -19193,9 +19175,1185 @@
   "en": "Always one bar"
  },
  {
-  "id": "73e85597",
-  "key": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. \"Pencereler dock'un altına girmesin\" açıkken çalışır; tam ekranda ve otomatik gizlenince yine gizlenir.",
-  "tr": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. \"Pencereler dock'un altına girmesin\" açıkken çalışır; tam ekranda ve otomatik gizlenince yine gizlenir.",
-  "en": "With one bar, the three islands join into one bar across the whole screen: only while a window is maximized, or always. How the bar looks comes from \"Dock backdrop when maximized\". It works while \"Keep windows from going under the dock\" is on, and still hides in full screen and when auto-hidden."
+  "id": "bc385a38",
+  "key": "Adı kopyala",
+  "tr": "Adı kopyala",
+  "en": "Copy name"
+ },
+ {
+  "id": "60c2c76b",
+  "key": "Adı uzantısız kopyala",
+  "tr": "Adı uzantısız kopyala",
+  "en": "Copy name without extension"
+ },
+ {
+  "id": "c3e37457",
+  "key": "arşiv parçası",
+  "tr": "arşiv parçası",
+  "en": "archive part"
+ },
+ {
+  "id": "493309c2",
+  "key": "Liste değişti. Öğeleri yeniden seçin.",
+  "tr": "Liste değişti. Öğeleri yeniden seçin.",
+  "en": "The list changed. Select the items again."
+ },
+ {
+  "id": "5d8464d3",
+  "key": "Geri Dönüşüm Kutusu'nun tamamı okunamadı",
+  "tr": "Geri Dönüşüm Kutusu'nun tamamı okunamadı",
+  "en": "Some Recycle Bin items could not be read"
+ },
+ {
+  "id": "eae7bd8f",
+  "key": "Tek tıklama ile açmayı değiştir",
+  "tr": "Tek tıklama ile açmayı değiştir",
+  "en": "Toggle single-click to open"
+ },
+ {
+  "id": "63c270a7",
+  "key": "Dock çıkmadan önce kenarda bekle",
+  "tr": "Dock çıkmadan önce kenarda bekle",
+  "en": "Wait at the edge before the dock comes up"
+ },
+ {
+  "id": "734f9798",
+  "key": "Otomatik gizleme açıkken Dock, imleç ekranın kenarında bu kadar kalınca çıkar. Böylece penceresinin alt kenarında düğmeleri olan uygulamalar, imleç oradan her geçtiğinde Dock açılmadan kullanılabilir.",
+  "tr": "Otomatik gizleme açıkken Dock, imleç ekranın kenarında bu kadar kalınca çıkar. Böylece penceresinin alt kenarında düğmeleri olan uygulamalar, imleç oradan her geçtiğinde Dock açılmadan kullanılabilir.",
+  "en": "With auto-hide on, the dock comes up once the pointer has stayed at the screen's edge this long. Apps with buttons along the bottom of their window can then be used without the dock coming up each time the pointer passes there."
+ },
+ {
+  "id": "cce6c781",
+  "key": "Dikey sekmeler",
+  "tr": "Dikey sekmeler",
+  "en": "Vertical tabs"
+ },
+ {
+  "id": "94a02f57",
+  "key": "Daraltılmış sekme sütunu",
+  "tr": "Daraltılmış sekme sütunu",
+  "en": "Collapsed tabs column"
+ },
+ {
+  "id": "09d355fd",
+  "key": "Soldaki sekme sütunu ince bir simge şeridi olur; üstündeki düğmeyle yeniden açılır.",
+  "tr": "Soldaki sekme sütunu ince bir simge şeridi olur; üstündeki düğmeyle yeniden açılır.",
+  "en": "The tabs column at the left is a narrow strip of icons; the button at its top opens it again."
+ },
+ {
+  "id": "85aad525",
+  "key": "Sekme sütununu daralt",
+  "tr": "Sekme sütununu daralt",
+  "en": "Collapse the tabs column"
+ },
+ {
+  "id": "80ac753c",
+  "key": "Sekme sütununu aç",
+  "tr": "Sekme sütununu aç",
+  "en": "Open the tabs column"
+ },
+ {
+  "id": "e3c2c86b",
+  "key": "Sekmeler, tarayıcılardaki dikey sekmeler gibi pencerenin solunda bir sütunda durur; üstte bir şeritte değil.",
+  "tr": "Sekmeler, tarayıcılardaki dikey sekmeler gibi pencerenin solunda bir sütunda durur; üstte bir şeritte değil.",
+  "en": "The tabs stand in a column down the left of the window instead of a strip across the top, as in browsers."
+ },
+ {
+  "id": "5c23ee60",
+  "key": "Quick jump",
+  "tr": "Quick jump",
+  "en": "Quick jump"
+ },
+ {
+  "id": "c22d8dc6",
+  "key": "Quick jump (Ctrl+G)",
+  "tr": "Quick jump (Ctrl+G)",
+  "en": "Quick jump (Ctrl+G)"
+ },
+ {
+  "id": "e11231ce",
+  "key": "Quick jump: switch folder or search drives…",
+  "tr": "Quick jump: switch folder or search drives…",
+  "en": "Quick jump: switch folder or search drives…"
+ },
+ {
+  "id": "bdab74c1",
+  "key": "Quick jump: switch save folder or search drives…",
+  "tr": "Quick jump: switch save folder or search drives…",
+  "en": "Quick jump: switch save folder or search drives…"
+ },
+ {
+  "id": "935fb628",
+  "key": "Quick jump: open folders, bookmarks, or search drives…",
+  "tr": "Quick jump: open folders, bookmarks, or search drives…",
+  "en": "Quick jump: open folders, bookmarks, or search drives…"
+ },
+ {
+  "id": "538b10e9",
+  "key": "Open",
+  "tr": "Open",
+  "en": "Open"
+ },
+ {
+  "id": "ded347ea",
+  "key": "Explorer",
+  "tr": "Explorer",
+  "en": "Explorer"
+ },
+ {
+  "id": "a3a44a39",
+  "key": "Bookmark",
+  "tr": "Bookmark",
+  "en": "Bookmark"
+ },
+ {
+  "id": "50e888fe",
+  "key": "Recent",
+  "tr": "Recent",
+  "en": "Recent"
+ },
+ {
+  "id": "59646ae4",
+  "key": "File index is building — showing open, bookmarked and recent folders",
+  "tr": "File index is building — showing open, bookmarked and recent folders",
+  "en": "File index is building — showing open, bookmarked and recent folders"
+ },
+ {
+  "id": "37d62362",
+  "key": "Enable the file index in Settings to search all drives",
+  "tr": "Enable the file index in Settings to search all drives",
+  "en": "Enable the file index in Settings to search all drives"
+ },
+ {
+  "id": "e7345434",
+  "key": "Enter: Go to folder  ·  Esc: Close",
+  "tr": "Enter: Go to folder  ·  Esc: Close",
+  "en": "Enter: Go to folder  ·  Esc: Close"
+ },
+ {
+  "id": "70e95357",
+  "key": "Enter: Go / Open  ·  Ctrl+Enter: Show in folder  ·  Esc: Close",
+  "tr": "Enter: Go / Open  ·  Ctrl+Enter: Show in folder  ·  Esc: Close",
+  "en": "Enter: Go / Open  ·  Ctrl+Enter: Show in folder  ·  Esc: Close"
+ },
+ {
+  "id": "f1965042",
+  "key": "No matching folders or files",
+  "tr": "No matching folders or files",
+  "en": "No matching folders or files"
+ },
+ {
+  "id": "fec98df6",
+  "key": "Eklenti mağazası",
+  "tr": "Eklenti mağazası",
+  "en": "Add-on store"
+ },
+ {
+  "id": "bf6063f6",
+  "key": "Eklentileri ve temaları kurma, kaldırma",
+  "tr": "Eklentileri ve temaları kurma, kaldırma",
+  "en": "Installing and removing add-ons and themes"
+ },
+ {
+  "id": "92512ffb",
+  "key": "Kurulu",
+  "tr": "Kurulu",
+  "en": "Installed"
+ },
+ {
+  "id": "d4169737",
+  "key": "Kaynak kodu",
+  "tr": "Kaynak kodu",
+  "en": "Source code"
+ },
+ {
+  "id": "cacb9fdb",
+  "key": "Yeni eklentiler çıkınca burada görünür.",
+  "tr": "Yeni eklentiler çıkınca burada görünür.",
+  "en": "New add-ons show up here when they come out."
+ },
+ {
+  "id": "fde5daf6",
+  "key": "HyperDownload ayarları",
+  "tr": "HyperDownload ayarları",
+  "en": "HyperDownload settings"
+ },
+ {
+  "id": "d22c4b6b",
+  "key": "Temalar",
+  "tr": "Temalar",
+  "en": "Themes"
+ },
+ {
+  "id": "995b8f7a",
+  "key": "Tema ara",
+  "tr": "Tema ara",
+  "en": "Search themes"
+ },
+ {
+  "id": "7e073654",
+  "key": "Aydınlık",
+  "tr": "Aydınlık",
+  "en": "Light"
+ },
+ {
+  "id": "1e13d20b",
+  "key": "Daha fazla göster",
+  "tr": "Daha fazla göster",
+  "en": "Show more"
+ },
+ {
+  "id": "86b8a188",
+  "key": "Eşleşen tema yok",
+  "tr": "Eşleşen tema yok",
+  "en": "No theme matches"
+ },
+ {
+  "id": "9247169d",
+  "key": "Başka bir ad ya da yapımcı yazın, ya da süzgeci Tümü yapın.",
+  "tr": "Başka bir ad ya da yapımcı yazın, ya da süzgeci Tümü yapın.",
+  "en": "Type another name or maker, or set the filter to All."
+ },
+ {
+  "id": "f732ed51",
+  "key": "Uygulanıyor",
+  "tr": "Uygulanıyor",
+  "en": "In use"
+ },
+ {
+  "id": "45604bbd",
+  "key": "Tema listesi okunuyor…",
+  "tr": "Tema listesi okunuyor…",
+  "en": "Reading the list of themes…"
+ },
+ {
+  "id": "ef4ac68c",
+  "key": "Tema listesi okunamadı",
+  "tr": "Tema listesi okunamadı",
+  "en": "The list of themes could not be read"
+ },
+ {
+  "id": "dbbfcd52",
+  "key": "Şu an kurulabilecek bir tema yok.",
+  "tr": "Şu an kurulabilecek bir tema yok.",
+  "en": "There is no theme to install right now."
+ },
+ {
+  "id": "3f7c1926",
+  "key": "Kendi temanızı Ayarlar › Görünüm › Tema klasörü'nden de kullanabilirsiniz.",
+  "tr": "Kendi temanızı Ayarlar › Görünüm › Tema klasörü'nden de kullanabilirsiniz.",
+  "en": "You can also use a theme of your own from Settings › Appearance › Theme folder."
+ },
+ {
+  "id": "5c93c79f",
+  "key": "Başlat ve arama ortada",
+  "tr": "Başlat ve arama ortada",
+  "en": "Start and search in the middle"
+ },
+ {
+  "id": "7cea71df",
+  "key": "Başlat ile uygulamalar arasındaki boşluk",
+  "tr": "Başlat ile uygulamalar arasındaki boşluk",
+  "en": "Space between Start and the apps"
+ },
+ {
+  "id": "f4a86794",
+  "key": "Başlat ve arama ortadayken uygulamalarla aralarındaki boşluk. Büyütme açıkken küçük bir boşluk, simgelerin üzerine gelince büyüyeceği yeri azaltır.",
+  "tr": "Başlat ve arama ortadayken uygulamalarla aralarındaki boşluk. Büyütme açıkken küçük bir boşluk, simgelerin üzerine gelince büyüyeceği yeri azaltır.",
+  "en": "The space between Start and search and the apps while they are in the middle. With magnification on, a small space leaves the icons less room to grow under the pointer."
+ },
+ {
+  "id": "d91ca448",
+  "key": "Alttaki Dock'ta Başlat ve arama ekranın solu yerine uygulamaların hemen önünde durur ve ikisi birlikte ortalanır, Windows 11'deki gibi. Dock sağ kenardayken ya da uygulamalar soldayken etkisi yoktur.",
+  "tr": "Alttaki Dock'ta Başlat ve arama ekranın solu yerine uygulamaların hemen önünde durur ve ikisi birlikte ortalanır, Windows 11'deki gibi. Dock sağ kenardayken ya da uygulamalar soldayken etkisi yoktur.",
+  "en": "On a Dock at the bottom, Start and search sit right before the apps instead of on the left, and the two are centred together, as on Windows 11. No effect while the Dock is on the right edge or the apps are on the left."
+ },
+ {
+  "id": "a6c892c3",
+  "key": "Geri Dönüşüm Kutusu boşaltılsın mı?",
+  "tr": "Geri Dönüşüm Kutusu boşaltılsın mı?",
+  "en": "Empty the Recycle Bin?"
+ },
+ {
+  "id": "9e4a2192",
+  "key": "Kutudaki tüm öğeler kalıcı olarak silinecek. Bu geri alınamaz.",
+  "tr": "Kutudaki tüm öğeler kalıcı olarak silinecek. Bu geri alınamaz.",
+  "en": "Everything in the bin will be deleted permanently. This cannot be undone."
+ },
+ {
+  "id": "17f2ce19",
+  "key": "Boşalt",
+  "tr": "Boşalt",
+  "en": "Empty"
+ },
+ {
+  "id": "3d6d5e88",
+  "key": "Yeni sekmede açılan klasöre her zaman geç",
+  "tr": "Yeni sekmede açılan klasöre her zaman geç",
+  "en": "Always switch to a folder opened in a new tab"
+ },
+ {
+  "id": "4e140665",
+  "key": "Bu ayar listeden veya kenar çubuğundan yeni sekmede açılan klasörler içindir. Ctrl+T veya artı düğmesi veya sekme menüsüyle açılan sekme her zaman öne gelir.",
+  "tr": "Bu ayar listeden veya kenar çubuğundan yeni sekmede açılan klasörler içindir. Ctrl+T veya artı düğmesi veya sekme menüsüyle açılan sekme her zaman öne gelir.",
+  "en": "This covers a folder opened in a new tab from the list or the sidebar. A tab asked for with Ctrl+T or the plus button or the tab menu always comes forward."
+ },
+ {
+  "id": "cdc03de9",
+  "key": "Kenar çubuğunda ve sekmelerde Windows simgeleri",
+  "tr": "Kenar çubuğunda ve sekmelerde Windows simgeleri",
+  "en": "Windows icons in the sidebar and on tabs"
+ },
+ {
+  "id": "47578250",
+  "key": "Kenar çubuğunun satırlarında ve sekmelerde Windows Dosya Gezgini'nin simgeleri",
+  "tr": "Kenar çubuğunun satırlarında ve sekmelerde Windows Dosya Gezgini'nin simgeleri",
+  "en": "Windows File Explorer's icons on the sidebar's rows and on tabs"
+ },
+ {
+  "id": "08eb1eba",
+  "key": "QuickLook program yolu",
+  "tr": "QuickLook program yolu",
+  "en": "QuickLook executable path"
+ },
+ {
+  "id": "2b08541c",
+  "key": "Otomatik algılanır. Taşınabilir sürümü kullanmak için QuickLook.exe dosyasını seçin.",
+  "tr": "Otomatik algılanır. Taşınabilir sürümü kullanmak için QuickLook.exe dosyasını seçin.",
+  "en": "Detected automatically. To use a portable copy, select QuickLook.exe."
+ },
+ {
+  "id": "df772a83",
+  "key": "QuickLook.exe dosyasını seçin.",
+  "tr": "QuickLook.exe dosyasını seçin.",
+  "en": "Select QuickLook.exe."
+ },
+ {
+  "id": "c4429960",
+  "key": "Win+S and Win+Q open the dock's search",
+  "tr": "Win+S and Win+Q open the dock's search",
+  "en": "Win+S and Win+Q open the dock's search"
+ },
+ {
+  "id": "d6a73225",
+  "key": "The keys open the dock's search, as a click on it does, instead of Windows' search. Works while the Windows key opens rustyfiles' Start.",
+  "tr": "The keys open the dock's search, as a click on it does, instead of Windows' search. Works while the Windows key opens rustyfiles' Start.",
+  "en": "The keys open the dock's search, as a click on it does, instead of Windows' search. Works while the Windows key opens rustyfiles' Start."
+ },
+ {
+  "id": "0c8bdb8d",
+  "key": "Devamı",
+  "tr": "Devamı",
+  "en": "More"
+ },
+ {
+  "id": "dcbc0884",
+  "key": "Daha az",
+  "tr": "Daha az",
+  "en": "Less"
+ },
+ {
+  "id": "b659dbdf",
+  "key": "Birim etiketi",
+  "tr": "Birim etiketi",
+  "en": "Volume label"
+ },
+ {
+  "id": "dba491fc",
+  "key": "Etiket yok",
+  "tr": "Etiket yok",
+  "en": "No label"
+ },
+ {
+  "id": "90ca31b7",
+  "key": "Büyütülmüş pencerede çubuk opak olsun",
+  "tr": "Büyütülmüş pencerede çubuk opak olsun",
+  "en": "The bar turns opaque for maximized windows"
+ },
+ {
+  "id": "b8dc4795",
+  "key": "Masaüstünde yalnızca adalar görünür (saydam); büyütülmüş bir pencere varken tam genişlikte çubuk ve adalar opak olur. Bir arka plan stili seçili ve \"Pencereler dock'un altına girmesin\" açık olmalı.",
+  "tr": "Masaüstünde yalnızca adalar görünür (saydam); büyütülmüş bir pencere varken tam genişlikte çubuk ve adalar opak olur. Bir arka plan stili seçili ve \"Pencereler dock'un altına girmesin\" açık olmalı.",
+  "en": "On the desktop only the islands show (translucent); while a window is maximized the full-width bar and the islands turn opaque. Needs a backdrop style and \"Keep windows from going under the dock\"."
+ },
+ {
+  "id": "f1f5aa43",
+  "key": "Tek çubukta pencere başlıklarını göster",
+  "tr": "Tek çubukta pencere başlıklarını göster",
+  "en": "Show window titles in the One bar"
+ },
+ {
+  "id": "b3e19de8",
+  "key": "Tek çubuk tarzında, Dock alttayken çalışan her uygulama simgesiyle ve penceresinin başlığıyla bir düğme olur; çubuk ince kalır ve simgeler büyümez.",
+  "tr": "Tek çubuk tarzında, Dock alttayken çalışan her uygulama simgesiyle ve penceresinin başlığıyla bir düğme olur; çubuk ince kalır ve simgeler büyümez.",
+  "en": "In the One bar style with the Dock at the bottom, each running app is a button with its icon and its window's title; the bar stays thin and the icons do not grow."
+ },
+ {
+  "id": "4eb7c3cc",
+  "key": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. Tek çubuk seçilince \"Pencereler dock'un altına girmesin\" açılır ve dock'un otomatik gizlenmesi kapanır: çubuk ikisini de ister. Tam ekranda gizlenir.",
+  "tr": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. Tek çubuk seçilince \"Pencereler dock'un altına girmesin\" açılır ve dock'un otomatik gizlenmesi kapanır: çubuk ikisini de ister. Tam ekranda gizlenir.",
+  "en": "With one bar, the three islands join into one bar across the whole screen: only while a window is maximized, or always. How the bar looks comes from \"Dock backdrop when maximized\". Choosing one bar turns on \"Keep windows from going under the dock\" and turns off the Dock's auto-hide: the bar needs both. It hides in full screen."
+ },
+ {
+  "id": "c5729f83",
+  "key": "Alt+Tab'da cam arka plan",
+  "tr": "Alt+Tab'da cam arka plan",
+  "en": "Alt+Tab: glass background"
+ },
+ {
+  "id": "ace77128",
+  "key": "Açıkken Alt+Tab paneli sıvı camla açılır. Kapalıyken panel düz ve opak bir zeminle açılır: cam da yok, saydamlık da yok.",
+  "tr": "Açıkken Alt+Tab paneli sıvı camla açılır. Kapalıyken panel düz ve opak bir zeminle açılır: cam da yok, saydamlık da yok.",
+  "en": "While on, the Alt+Tab panel opens on liquid glass. Off, it opens on a solid opaque panel instead: no glass and no transparency."
+ },
+ {
+  "id": "b6e63870",
+  "key": "Üzerine gelince klasör boyutlarını hesapla",
+  "tr": "Üzerine gelince klasör boyutlarını hesapla",
+  "en": "Calculate folder sizes on hover"
+ },
+ {
+  "id": "5bc1f3a4",
+  "key": "Boyutu henüz bilinmiyorsa klasörün boyutunu üzerine gelince ayrıntı kutusunda otomatik olarak hesaplar",
+  "tr": "Boyutu henüz bilinmiyorsa klasörün boyutunu üzerine gelince ayrıntı kutusunda otomatik olarak hesaplar",
+  "en": "Automatically calculates a folder's size in the details box on hover when it is not known yet."
+ },
+ {
+  "id": "3ae7efd5",
+  "key": "Boyut hesaplanıyor…",
+  "tr": "Boyut hesaplanıyor…",
+  "en": "Calculating size…"
+ },
+ {
+  "id": "19a593f6",
+  "key": "Uyarı: Bu Windows sürümünde ShellAppRuntime.exe yok (ör. Windows 10). Explorer olmadan Windows Ayarları, Store / UWP uygulamaları ve bazı Aç / Kaydet pencereleri çalışmaz ya da donabilir; \"Explorer'ın yerine, Dock'la\" modunu kullanmanız önerilir.",
+  "tr": "Uyarı: Bu Windows sürümünde ShellAppRuntime.exe yok (ör. Windows 10). Explorer olmadan Windows Ayarları, Store / UWP uygulamaları ve bazı Aç / Kaydet pencereleri çalışmaz ya da donabilir; \"Explorer'ın yerine, Dock'la\" modunu kullanmanız önerilir.",
+  "en": "Warning: This Windows version does not have ShellAppRuntime.exe (e.g. Windows 10). Without Explorer, Windows Settings, Store / UWP apps and some Open / Save dialogs may fail or hang; \"Instead of Explorer, with the Dock\" is recommended instead."
+ },
+ {
+  "id": "0ccfaf32",
+  "key": "Apps that never make the dock hide as for a full-screen game (for example FL64.exe, Lightshot.exe)",
+  "tr": "Apps that never make the dock hide as for a full-screen game (for example FL64.exe, Lightshot.exe)",
+  "en": "Apps that never make the dock hide as for a full-screen game (for example FL64.exe, Lightshot.exe)"
+ },
+ {
+  "id": "d699e5a6",
+  "key": "İşaretçi üzerindeyken ince kalsın",
+  "tr": "İşaretçi üzerindeyken ince kalsın",
+  "en": "Keep the dock thin under the pointer"
+ },
+ {
+  "id": "5e7863f1",
+  "key": "Açıkken, büyütülmüş bir pencere varken fare orta adaya gelse bile dock tam yüksekliğe dönmez. Simge büyütme ayarı etkilenmez.",
+  "tr": "Açıkken, büyütülmüş bir pencere varken fare orta adaya gelse bile dock tam yüksekliğe dönmez. Simge büyütme ayarı etkilenmez.",
+  "en": "When on, the dock does not return to full height when the pointer reaches the middle island while a window is maximized. Icon magnification remains controlled by its own setting."
+ },
+ {
+  "id": "2e732293",
+  "key": "Paylaşımı durdur",
+  "tr": "Paylaşımı durdur",
+  "en": "Stop sharing"
+ },
+ {
+  "id": "22d70a60",
+  "key": "HyperMouse",
+  "tr": "HyperMouse",
+  "en": "HyperMouse"
+ },
+ {
+  "id": "06706370",
+  "key": "{ext} önizlemesi kullanılamıyor",
+  "tr": "{ext} önizlemesi kullanılamıyor",
+  "en": "{ext} preview unavailable"
+ },
+ {
+  "id": "31c3a26c",
+  "key": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama içi boş. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "tr": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama içi boş. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "en": "Windows has a preview handler entry for {ext} files, but it is empty. Repairing or reinstalling the program that previews these files usually fixes it."
+ },
+ {
+  "id": "cd59bbae",
+  "key": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama yüklü olmayan bir işleyiciyi gösteriyor. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "tr": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama yüklü olmayan bir işleyiciyi gösteriyor. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "en": "Windows has a preview handler entry for {ext} files, but it points to a handler that isn't installed. Repairing or reinstalling the program that previews these files usually fixes it."
+ },
+ {
+  "id": "2acdb9e9",
+  "key": "Klasör geçiş animasyonları",
+  "tr": "Klasör geçiş animasyonları",
+  "en": "Folder transition animations"
+ },
+ {
+  "id": "cb504938",
+  "key": "Klasörler ve sekmeler arasında geçerken WinUI benzeri kısa kayma ve belirme animasyonu. Hiçbir işi geciktirmez.",
+  "tr": "Klasörler ve sekmeler arasında geçerken WinUI benzeri kısa kayma ve belirme animasyonu. Hiçbir işi geciktirmez.",
+  "en": "Brief WinUI-style slide and fade transitions when navigating folders or switching tabs. Never delays any work."
+ },
+ {
+  "id": "ee2ef250",
+  "key": "Otomatik (WinUI)",
+  "tr": "Otomatik (WinUI)",
+  "en": "Auto (WinUI)"
+ },
+ {
+  "id": "7778d820",
+  "key": "Alttan üste",
+  "tr": "Alttan üste",
+  "en": "Bottom to top"
+ },
+ {
+  "id": "475924d2",
+  "key": "Üstten alta",
+  "tr": "Üstten alta",
+  "en": "Top to bottom"
+ },
+ {
+  "id": "9a9ce7f4",
+  "key": "Sağdan sola",
+  "tr": "Sağdan sola",
+  "en": "Right to left"
+ },
+ {
+  "id": "5050b7ec",
+  "key": "Soldan sağa",
+  "tr": "Soldan sağa",
+  "en": "Left to right"
+ },
+ {
+  "id": "a2061800",
+  "key": "Auto-play videos in preview",
+  "tr": "Auto-play videos in preview",
+  "en": "Auto-play videos in preview"
+ },
+ {
+  "id": "04b59a6f",
+  "key": "Automatically start playing video files when selected in the preview pane",
+  "tr": "Automatically start playing video files when selected in the preview pane",
+  "en": "Automatically start playing video files when selected in the preview pane"
+ },
+ {
+  "id": "d1a430c4",
+  "key": "Dil değişince göster",
+  "tr": "Dil değişince göster",
+  "en": "Show the language when it changes"
+ },
+ {
+  "id": "b229d62f",
+  "key": "Klavye dili değişince (Win+Boşluk, Alt+Shift ya da başka bir yolla) yeni dilin kısa adı bir anlığına yazı imlecinin yanında, imleç bulunamazsa fare işaretçisinin yanında görünür.",
+  "tr": "Klavye dili değişince (Win+Boşluk, Alt+Shift ya da başka bir yolla) yeni dilin kısa adı bir anlığına yazı imlecinin yanında, imleç bulunamazsa fare işaretçisinin yanında görünür.",
+  "en": "When the keyboard language changes (Win+Space, Alt+Shift or any other way), the new language's short name shows for a moment next to the text cursor, or next to the mouse pointer when the cursor cannot be found."
+ },
+ {
+  "id": "371f6a77",
+  "key": "Sistem sesleri",
+  "tr": "Sistem sesleri",
+  "en": "System sounds"
+ },
+ {
+  "id": "a6eabdbb",
+  "key": "Ses simgesi uygulama seslerini açsın",
+  "tr": "Ses simgesi uygulama seslerini açsın",
+  "en": "Volume button opens the app mixer"
+ },
+ {
+  "id": "b10b3ed5",
+  "key": "Dock'taki ses simgesine tıklayınca denetim merkezi uygulama sesleri açık gelir: her çıkış aygıtı kendi ses düzeyiyle, altında o aygıtta çalan uygulamalar simgeleri ve kendi düzeyleriyle. Simgenin üstünde fare tekerleği yine sistemin sesini değiştirir. Yalnızca rustyfiles denetim merkezi kullanılırken.",
+  "tr": "Dock'taki ses simgesine tıklayınca denetim merkezi uygulama sesleri açık gelir: her çıkış aygıtı kendi ses düzeyiyle, altında o aygıtta çalan uygulamalar simgeleri ve kendi düzeyleriyle. Simgenin üstünde fare tekerleği yine sistemin sesini değiştirir. Yalnızca rustyfiles denetim merkezi kullanılırken.",
+  "en": "A click on the dock's volume button opens the control centre with the app volumes out: every output device with its own level, and under it the apps that play on that device, each with its icon and its own level. The mouse wheel over the button still changes the system volume. Only while the rustyfiles control centre is in use."
+ },
+ {
+  "id": "4f015da6",
+  "key": "İmleç hareket bulanıklığı",
+  "tr": "İmleç hareket bulanıklığı",
+  "en": "Pointer motion blur"
+ },
+ {
+  "id": "5e2a71be",
+  "key": "Hızlıyken gerçek imleci gizle",
+  "tr": "Hızlıyken gerçek imleci gizle",
+  "en": "Hide the real pointer when fast"
+ },
+ {
+  "id": "d28b1c2a",
+  "key": "Sallayınca imleci büyüt",
+  "tr": "Sallayınca imleci büyüt",
+  "en": "Shake the pointer to make it bigger"
+ },
+ {
+  "id": "49016afd",
+  "key": "İmleç hareket bulanıklığı, sallayınca büyüyen imleç",
+  "tr": "İmleç hareket bulanıklığı, sallayınca büyüyen imleç",
+  "en": "Pointer motion blur, a pointer that grows when shaken"
+ },
+ {
+  "id": "3fb0a5ee",
+  "key": "Mac'teki gibi: fareyi hızlıca sağa sola sallayınca imleç büyür, kaybolduğunda kolayca bulunur; durunca eski boyutuna döner.",
+  "tr": "Mac'teki gibi: fareyi hızlıca sağa sola sallayınca imleç büyür, kaybolduğunda kolayca bulunur; durunca eski boyutuna döner.",
+  "en": "As on a Mac: shake the mouse quickly from side to side and the pointer grows, so it is easy to find when lost; it goes back to its size when you stop."
+ },
+ {
+  "id": "97a0cd27",
+  "key": "Fare çok hızlı giderken imleç gizlenir, yalnızca bulanıklık görünür; yavaşlayınca ya da durunca hemen geri gelir.",
+  "tr": "Fare çok hızlı giderken imleç gizlenir, yalnızca bulanıklık görünür; yavaşlayınca ya da durunca hemen geri gelir.",
+  "en": "While the mouse moves very fast the pointer is hidden and only the blur shows; it comes back as soon as the mouse slows or stops."
+ },
+ {
+  "id": "6ec5b0f6",
+  "key": "Fare hızlı hareket ederken imlecin arkasında, kendi resminin soluklaşan kopyalarından bir iz. Bütün ekranlarda ve her programda. Tam ekran oyunlarda ve sunumlarda çizilmez.",
+  "tr": "Fare hızlı hareket ederken imlecin arkasında, kendi resminin soluklaşan kopyalarından bir iz. Bütün ekranlarda ve her programda. Tam ekran oyunlarda ve sunumlarda çizilmez.",
+  "en": "While the mouse moves fast, a trail of fading copies of the pointer's own picture behind it. On every screen and over every program. Not drawn over full-screen games and presentations."
+ },
+ {
+  "id": "d066065a",
+  "key": "Opaklık",
+  "tr": "Opaklık",
+  "en": "Opacity"
+ },
+ {
+  "id": "6aae2d2c",
+  "key": "İz uzunluğu",
+  "tr": "İz uzunluğu",
+  "en": "Trail length"
+ },
+ {
+  "id": "b861bbb7",
+  "key": "Başlangıç hızı",
+  "tr": "Başlangıç hızı",
+  "en": "Start speed"
+ },
+ {
+  "id": "e92b0f15",
+  "key": "İmlece en yakın kopyanın ne kadar belirgin olacağı.",
+  "tr": "İmlece en yakın kopyanın ne kadar belirgin olacağı.",
+  "en": "How strong the copy nearest the pointer is."
+ },
+ {
+  "id": "640ab134",
+  "key": "İzin imlecin yolunu kaç milisaniye geriden izleyeceği. Uzun iz daha çok bulanık görünür.",
+  "tr": "İzin imlecin yolunu kaç milisaniye geriden izleyeceği. Uzun iz daha çok bulanık görünür.",
+  "en": "How many milliseconds of the pointer's path the trail follows. A longer trail looks more blurred."
+ },
+ {
+  "id": "03fc5f1c",
+  "key": "İzin hangi hızdan sonra başlayacağı, saniyede santimetre. Yavaş harekette iz olmaz.",
+  "tr": "İzin hangi hızdan sonra başlayacağı, saniyede santimetre. Yavaş harekette iz olmaz.",
+  "en": "From what speed on the trail shows, in centimetres a second. Slow movement leaves no trail."
+ },
+ {
+  "id": "9e38503d",
+  "key": "Son kullanılanlardan kaldır",
+  "tr": "Son kullanılanlardan kaldır",
+  "en": "Remove from recent items"
+ },
+ {
+  "id": "f1891c4a",
+  "key": "Narrow window preview",
+  "tr": "Narrow window preview",
+  "en": "Narrow window preview"
+ },
+ {
+  "id": "1c38f67f",
+  "key": "Preview pane behavior on narrow or vertical monitors: Close, Float over list, or Normal (always open)",
+  "tr": "Preview pane behavior on narrow or vertical monitors: Close, Float over list, or Normal (always open)",
+  "en": "Preview pane behavior on narrow or vertical monitors: Close, Float over list, or Normal (always open)"
+ },
+ {
+  "id": "4c816225",
+  "key": "Float",
+  "tr": "Float",
+  "en": "Float"
+ },
+ {
+  "id": "8f27d690",
+  "key": "Normal (always open)",
+  "tr": "Normal (always open)",
+  "en": "Normal (always open)"
+ },
+ {
+  "id": "aad19b4e",
+  "key": "Dock saydamlığı",
+  "tr": "Dock saydamlığı",
+  "en": "Dock opacity"
+ },
+ {
+  "id": "f27fab29",
+  "key": "Dock adalarının yoğunluğunu ayarlar (%0 tamamen şeffaf, %100 tam yoğun). Değiştirilmedikçe cam ve düz arka plan varsayılan görünümünü korur.",
+  "tr": "Dock adalarının yoğunluğunu ayarlar (%0 tamamen şeffaf, %100 tam yoğun). Değiştirilmedikçe cam ve düz arka plan varsayılan görünümünü korur.",
+  "en": "Adjusts how opaque the Dock islands are (0% fully clear, 100% dense). Unless changed, both glass and solid background keep their default appearance."
+ },
+ {
+  "id": "b8668082",
+  "key": "Başlat düğmesi simgesi",
+  "tr": "Başlat düğmesi simgesi",
+  "en": "Start button icon"
+ },
+ {
+  "id": "0a06e309",
+  "key": "Dock'taki Başlat düğmesi için özel bir resim seçin (PNG, SVG, ICO, JPG, WebP). Varsayılan 4 kareli logoya dönmek için sıfırlayın.",
+  "tr": "Dock'taki Başlat düğmesi için özel bir resim seçin (PNG, SVG, ICO, JPG, WebP). Varsayılan 4 kareli logoya dönmek için sıfırlayın.",
+  "en": "Choose a custom image for the Dock's Start button (PNG, SVG, ICO, JPG, WebP). Reset to return to the default 4-square logo."
+ },
+ {
+  "id": "70a9cc48",
+  "key": "Açık camda simgelerin altında gölge",
+  "tr": "Açık camda simgelerin altında gölge",
+  "en": "Shadow under icons on light glass"
+ },
+ {
+  "id": "b3de6b13",
+  "key": "Dock'un camı açık renge döndüğünde beyaz ve açık gri simgeler görünür kalır.",
+  "tr": "Dock'un camı açık renge döndüğünde beyaz ve açık gri simgeler görünür kalır.",
+  "en": "White and light grey icons stay visible when the Dock's glass turns light."
+ },
+ {
+  "id": "b53d61ee",
+  "key": "Sor veya planla…",
+  "tr": "Sor veya planla…",
+  "en": "Ask or plan…"
+ },
+ {
+  "id": "67c7160d",
+  "key": "Önce bir klasör açın.",
+  "tr": "Önce bir klasör açın.",
+  "en": "Open a folder first."
+ },
+ {
+  "id": "889d1a3b",
+  "key": "Uzak uç noktaya göndermek için ayarlarda izin verin.",
+  "tr": "Uzak uç noktaya göndermek için ayarlarda izin verin.",
+  "en": "Allow remote endpoints in the settings to send there."
+ },
+ {
+  "id": "f60aa628",
+  "key": "Uç nokta henüz ayarlanmadı.",
+  "tr": "Uç nokta henüz ayarlanmadı.",
+  "en": "No endpoint is set up yet."
+ },
+ {
+  "id": "ef0a83ac",
+  "key": "Kayıtlı anahtar (değiştirmek için yazın)",
+  "tr": "Kayıtlı anahtar (değiştirmek için yazın)",
+  "en": "Saved key (type to change)"
+ },
+ {
+  "id": "239314bd",
+  "key": "API anahtarı",
+  "tr": "API anahtarı",
+  "en": "API key"
+ },
+ {
+  "id": "b24ea254",
+  "key": "Uç noktanın modeli",
+  "tr": "Uç noktanın modeli",
+  "en": "The endpoint's model"
+ },
+ {
+  "id": "9ebdcb10",
+  "key": "Uç nokta yok",
+  "tr": "Uç nokta yok",
+  "en": "No endpoint"
+ },
+ {
+  "id": "ae98be6b",
+  "key": "Dosyalar hakkında sorun, klasörleri düzenletin veya yeniden adlandırtın. Değişiklikler önce plan olarak gösterilir.",
+  "tr": "Dosyalar hakkında sorun, klasörleri düzenletin veya yeniden adlandırtın. Değişiklikler önce plan olarak gösterilir.",
+  "en": "Ask about files, have folders tidied or renamed. Changes are shown as a plan first."
+ },
+ {
+  "id": "859cceb2",
+  "key": "Bu klasörde ne var?",
+  "tr": "Bu klasörde ne var?",
+  "en": "What is in this folder?"
+ },
+ {
+  "id": "e64d721f",
+  "key": "İndirilenleri düzenle",
+  "tr": "İndirilenleri düzenle",
+  "en": "Tidy up the Downloads"
+ },
+ {
+  "id": "617174f5",
+  "key": "Bu dosyaları yeniden adlandır",
+  "tr": "Bu dosyaları yeniden adlandır",
+  "en": "Rename these files"
+ },
+ {
+  "id": "47d64c3c",
+  "key": "Çalışıyor…",
+  "tr": "Çalışıyor…",
+  "en": "Working…"
+ },
+ {
+  "id": "1eab5e32",
+  "key": "Plan",
+  "tr": "Plan",
+  "en": "Plan"
+ },
+ {
+  "id": "088c2016",
+  "key": "adım",
+  "tr": "adım",
+  "en": "steps"
+ },
+ {
+  "id": "7ecc4d57",
+  "key": "AI bağlantısı",
+  "tr": "AI bağlantısı",
+  "en": "AI connection"
+ },
+ {
+  "id": "30a7c5f1",
+  "key": "Uç nokta (OpenAI uyumlu)",
+  "tr": "Uç nokta (OpenAI uyumlu)",
+  "en": "Endpoint (OpenAI compatible)"
+ },
+ {
+  "id": "8285e8fa",
+  "key": "Model",
+  "tr": "Model",
+  "en": "Model"
+ },
+ {
+  "id": "9ac85663",
+  "key": "Hızlı seçim",
+  "tr": "Hızlı seçim",
+  "en": "Presets"
+ },
+ {
+  "id": "9572f6ac",
+  "key": "Neler dışarı çıkabilir?",
+  "tr": "Neler dışarı çıkabilir?",
+  "en": "What may leave the machine?"
+ },
+ {
+  "id": "4bac4805",
+  "key": "Dosya araçlarını kullan",
+  "tr": "Dosya araçlarını kullan",
+  "en": "Use the file tools"
+ },
+ {
+  "id": "9fd01b1f",
+  "key": "Önizleme resimlerini gör",
+  "tr": "Önizleme resimlerini gör",
+  "en": "See preview images"
+ },
+ {
+  "id": "2a2c2993",
+  "key": "Uzak uç noktaya gönder",
+  "tr": "Uzak uç noktaya gönder",
+  "en": "Send to a remote endpoint"
+ },
+ {
+  "id": "977a9a31",
+  "key": "Anahtar Windows hesabınız için şifrelenmiş saklanır, settings.toml dosyasında değil. Yerel uç noktalar anahtar istemez.",
+  "tr": "Anahtar Windows hesabınız için şifrelenmiş saklanır, settings.toml dosyasında değil. Yerel uç noktalar anahtar istemez.",
+  "en": "The key is stored encrypted for your Windows account, not in settings.toml. Local endpoints need no key."
+ },
+ {
+  "id": "0aaddaa0",
+  "key": "Klasör oluştur",
+  "tr": "Klasör oluştur",
+  "en": "Create folder"
+ },
+ {
+  "id": "79fb95a9",
+  "key": "Taşı",
+  "tr": "Taşı",
+  "en": "Move"
+ },
+ {
+  "id": "3258c1e6",
+  "key": "Geri dönüşüm kutusuna",
+  "tr": "Geri dönüşüm kutusuna",
+  "en": "To the Recycle Bin"
+ },
+ {
+  "id": "a5b1c441",
+  "key": "Metin dosyası oluştur",
+  "tr": "Metin dosyası oluştur",
+  "en": "Create text file"
+ },
+ {
+  "id": "d89b5195",
+  "key": "Uygulandı:",
+  "tr": "Uygulandı:",
+  "en": "Applied:"
+ },
+ {
+  "id": "c5764f72",
+  "key": "Filewarden'a sor",
+  "tr": "Filewarden'a sor",
+  "en": "Ask Filewarden"
+ },
+ {
+  "id": "737fcdf0",
+  "key": "Filewarden: sor  (?)",
+  "tr": "Filewarden: sor  (?)",
+  "en": "Ask Filewarden  (?)"
+ },
+ {
+  "id": "da900ede",
+  "key": "Öffnen Sie einen Ordner, um Filewarden zu fragen.",
+  "tr": "Öffnen Sie einen Ordner, um Filewarden zu fragen.",
+  "en": "Open a folder to ask Filewarden."
+ },
+ {
+  "id": "0b4c2ad6",
+  "key": "Bu klasörü düzenle",
+  "tr": "Bu klasörü düzenle",
+  "en": "Tidy up this folder"
+ },
+ {
+  "id": "d40cb1eb",
+  "key": "Büyük ve eski dosyaları bul",
+  "tr": "Büyük ve eski dosyaları bul",
+  "en": "Find large and old files"
+ },
+ {
+  "id": "7b51db6e",
+  "key": "Klasörü içeriğe göre sırala",
+  "tr": "Klasörü içeriğe göre sırala",
+  "en": "Sort the folder by content"
+ },
+ {
+  "id": "f73ef6e3",
+  "key": "Fotoğrafları tarihe göre sırala",
+  "tr": "Fotoğrafları tarihe göre sırala",
+  "en": "Sort photos by date"
+ },
+ {
+  "id": "f2b4d6c1",
+  "key": "Fotoğrafları yeniden adlandır (tarih)",
+  "tr": "Fotoğrafları yeniden adlandır (tarih)",
+  "en": "Rename photos (date)"
+ },
+ {
+  "id": "ede59a49",
+  "key": "Resmi açıkla",
+  "tr": "Resmi açıkla",
+  "en": "Describe the image"
+ },
+ {
+  "id": "cfa5b491",
+  "key": "Faturaları bul",
+  "tr": "Faturaları bul",
+  "en": "Find invoices"
+ },
+ {
+  "id": "cb56cf6b",
+  "key": "Belgeleri yeniden adlandır",
+  "tr": "Belgeleri yeniden adlandır",
+  "en": "Rename documents"
+ },
+ {
+  "id": "49d46dc7",
+  "key": "Arşivleri listele",
+  "tr": "Arşivleri listele",
+  "en": "List the archives"
+ },
+ {
+  "id": "203d87b2",
+  "key": "Medyayı türe göre sırala",
+  "tr": "Medyayı türe göre sırala",
+  "en": "Sort media by type"
+ },
+ {
+  "id": "1a4f46eb",
+  "key": "Bu dosyaları yeniden adlandır…",
+  "tr": "Bu dosyaları yeniden adlandır…",
+  "en": "Rename these files…"
+ },
+ {
+  "id": "56fbc7f3",
+  "key": "Türe göre klasörlere ayır",
+  "tr": "Türe göre klasörlere ayır",
+  "en": "Sort into folders by type"
+ },
+ {
+  "id": "ae51e2d9",
+  "key": "Sor…",
+  "tr": "Sor…",
+  "en": "Ask…"
+ },
+ {
+  "id": "586a4baa",
+  "key": "Bu dosya ne?",
+  "tr": "Bu dosya ne?",
+  "en": "What is this file?"
+ },
+ {
+  "id": "4cddded7",
+  "key": "Geri alındı.",
+  "tr": "Geri alındı.",
+  "en": "Undone."
+ },
+ {
+  "id": "f6434adb",
+  "key": "Neler kullanılabilir?",
+  "tr": "Neler kullanılabilir?",
+  "en": "What is available?"
+ },
+ {
+  "id": "42155a74",
+  "key": "Sağ tık menüsünde göster",
+  "tr": "Sağ tık menüsünde göster",
+  "en": "Show in the context menu"
+ },
+ {
+  "id": "39d586dd",
+  "key": "Belgeleri oku (Office, ODF, RTF)",
+  "tr": "Belgeleri oku (Office, ODF, RTF)",
+  "en": "Read documents (Office, ODF, RTF)"
+ },
+ {
+  "id": "9eab7c88",
+  "key": "Resimlerdeki metni oku (OCR)",
+  "tr": "Resimlerdeki metni oku (OCR)",
+  "en": "Read text in images (OCR)"
+ },
+ {
+  "id": "badd2c77",
+  "key": "Değişiklik planlarına izin ver",
+  "tr": "Değişiklik planlarına izin ver",
+  "en": "Allow change plans"
+ },
+ {
+  "id": "06d2ea13",
+  "key": "Modelleri getir",
+  "tr": "Modelleri getir",
+  "en": "Get models"
+ },
+ {
+  "id": "e552a420",
+  "key": "Modeller getiriliyor…",
+  "tr": "Modeller getiriliyor…",
+  "en": "Getting models…"
+ },
+ {
+  "id": "71296163",
+  "key": "Bağlantı tamam",
+  "tr": "Bağlantı tamam",
+  "en": "Connection works"
+ },
+ {
+  "id": "6dac2900",
+  "key": "Uç nokta hiç model bildirmedi.",
+  "tr": "Uç nokta hiç model bildirmedi.",
+  "en": "The endpoint named no models."
+ },
+ {
+  "id": "0b32b336",
+  "key": "Resimdeki metni oku",
+  "tr": "Resimdeki metni oku",
+  "en": "Read the text in the image"
+ },
+ {
+  "id": "03f8412d",
+  "key": "Belge içeriğini özetle",
+  "tr": "Belge içeriğini özetle",
+  "en": "Summarize the document"
+ },
+ {
+  "id": "43fd7c81",
+  "key": "Seçenekler…",
+  "tr": "Seçenekler…",
+  "en": "Options…"
+ },
+ {
+  "id": "d6412d49",
+  "key": "Geçmiş",
+  "tr": "Geçmiş",
+  "en": "History"
+ },
+ {
+  "id": "99fba115",
+  "key": "Modeller",
+  "tr": "Modeller",
+  "en": "Models"
+ },
+ {
+  "id": "2b3a3b41",
+  "key": "Nicht mehr rückgängig: neuere Schritte.",
+  "tr": "Nicht mehr rückgängig: neuere Schritte.",
+  "en": "No longer undone: newer steps."
+ },
+ {
+  "id": "e524ac65",
+  "key": "Gespeicherte Suchen",
+  "tr": "Gespeicherte Suchen",
+  "en": "Saved searches"
+ },
+ {
+  "id": "bb6bdb41",
+  "key": "Letzte Suchen",
+  "tr": "Letzte Suchen",
+  "en": "Recent searches"
+ },
+ {
+  "id": "0abacd41",
+  "key": "Suche merken",
+  "tr": "Suche merken",
+  "en": "Save search"
+ },
+ {
+  "id": "03b51be1",
+  "key": "Im Dateiinhalt suchen (inhalt:…)",
+  "tr": "Im Dateiinhalt suchen (inhalt:…)",
+  "en": "Search inside files (inhalt:…)"
+ },
+ {
+  "id": "c3cb42a8",
+  "key": "Inhaltssuche",
+  "tr": "Inhaltssuche",
+  "en": "Content search"
+ },
+ {
+  "id": "493b1ed6",
+  "key": "Auch Office-Dokumente lesen (DOCX, XLSX, PPTX, ODF, RTF, HTML)",
+  "tr": "Auch Office-Dokumente lesen (DOCX, XLSX, PPTX, ODF, RTF, HTML)",
+  "en": "Read Office documents too (DOCX, XLSX, PPTX, ODF, RTF, HTML)"
+ },
+ {
+  "id": "fb3d94f4",
+  "key": "Auch Text in Bildern lesen (Windows OCR, langsam)",
+  "tr": "Auch Text in Bildern lesen (Windows OCR, langsam)",
+  "en": "Read text in pictures too (Windows OCR, slow)"
+ },
+ {
+  "id": "0f5ed35e",
+  "key": "Gespeicherte Suche entfernen",
+  "tr": "Gespeicherte Suche entfernen",
+  "en": "Remove saved search"
+ },
+ {
+  "id": "1cd43ba0",
+  "key": "Suche beenden",
+  "tr": "Suche beenden",
+  "en": "Stop search"
+ },
+ {
+  "id": "3645924a",
+  "key": "Dateien geprüft",
+  "tr": "Dateien geprüft",
+  "en": "Files looked at"
+ },
+ {
+  "id": "34d8bb59",
+  "key": "Treffer",
+  "tr": "Treffer",
+  "en": "Hits"
+ },
+ {
+  "id": "80877193",
+  "key": "unvollständig",
+  "tr": "unvollständig",
+  "en": "incomplete"
+ },
+ {
+  "id": "792a70d6",
+  "key": "Inhalt wird gelesen…",
+  "tr": "Inhalt wird gelesen…",
+  "en": "Reading content…"
  }
 ]

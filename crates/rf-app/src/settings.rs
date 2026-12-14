@@ -927,6 +927,14 @@ pub struct Settings {
     /// The last searches run with Enter (newest first, ten at most): offered under the empty
     /// search box.
     pub search_history: Vec<String>,
+    /// Searches the user saved under the search box (newest first). A saved search runs with one
+    /// click, like a bookmark for a query.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub saved_searches: Vec<String>,
+    /// The content search (`inhalt:`) also reads Office-family documents.
+    pub search_contents_documents: bool,
+    /// The content search also reads text in pictures with Windows OCR (slow; off).
+    pub search_contents_ocr: bool,
     /// Buttons of the command bar that are hidden ("new", "cut", "copy", "paste", "rename",
     /// "share", "delete", "props", "filter", "sort", "view", "preview").
     pub toolbar_hidden: Vec<String>,
@@ -1839,6 +1847,10 @@ pub struct Settings {
     pub hd_downloads: String,
     /// Files from a trusted device are taken without asking, into the folder above (on).
     pub ferry_auto_accept_trusted: bool,
+
+    // ---- Filewarden's assistant (`[ai]`; ai/). The key is not here: ai_keys.dat, under DPAPI.
+    /// The OpenAI-compatible endpoint, the model, what may leave the machine.
+    pub ai: crate::ai::config::AiSettings,
 }
 
 /// Settings -> General: closing the window's only tab.
@@ -1923,6 +1935,9 @@ impl Default for Settings {
             recent_cleared_ms: 0,
             recent_removed: Vec::new(),
             search_history: Vec::new(),
+            saved_searches: Vec::new(),
+            search_contents_documents: true,
+            search_contents_ocr: false,
             toolbar_hidden: Vec::new(),
             toolbar_order: Vec::new(),
             toolbar_right_order: Vec::new(),
@@ -2286,6 +2301,7 @@ impl Default for Settings {
             ferry_inbox: String::new(),
             hd_downloads: String::new(),
             ferry_auto_accept_trusted: true,
+            ai: crate::ai::config::AiSettings::default(),
         }
     }
 }
@@ -3395,26 +3411,37 @@ show_hidden = true").unwrap();
 /// Where data that can be rebuilt lives (remembered folder sizes): `%LOCALAPPDATA%\rustyfiles`,
 /// or `RUSTYFILES_CONFIG_DIR` when set, so test copies keep their data apart.
 pub fn local_data_dir() -> Option<std::path::PathBuf> {
-    if let Some(d) = std::env::var_os("RUSTYFILES_CONFIG_DIR").filter(|d| !d.is_empty()) {
-        return Some(std::path::PathBuf::from(d));
+    if let Some(d) = config_dir_env() {
+        return Some(d);
     }
     // the portable copy keeps everything in its own folder (issue 71)
     if let Some(d) = rf_win::portable::data_dir() {
         return Some(d);
     }
-    dirs::data_local_dir().map(|d| d.join("rustyfiles"))
+    dirs::data_local_dir().map(|d| d.join("filewarden"))
+}
+
+/// The settings folder from the environment: `FILEWARDEN_CONFIG_DIR`, with the old
+/// `RUSTYFILES_CONFIG_DIR` as an alias (scripts and test copies).
+fn config_dir_env() -> Option<std::path::PathBuf> {
+    for var in ["FILEWARDEN_CONFIG_DIR", "RUSTYFILES_CONFIG_DIR"] {
+        if let Some(d) = std::env::var_os(var).filter(|d| !d.is_empty()) {
+            return Some(std::path::PathBuf::from(d));
+        }
+    }
+    None
 }
 
 /// `%APPDATA%\rustyfiles`, or `RUSTYFILES_CONFIG_DIR` when set (portable use, tests).
 pub fn app_dir() -> Option<std::path::PathBuf> {
-    if let Some(d) = std::env::var_os("RUSTYFILES_CONFIG_DIR").filter(|d| !d.is_empty()) {
-        return Some(std::path::PathBuf::from(d));
+    if let Some(d) = config_dir_env() {
+        return Some(d);
     }
     // the portable copy: its own `data` folder (`rf_win::portable`, issue 71)
     if let Some(d) = rf_win::portable::data_dir() {
         return Some(d);
     }
-    dirs::config_dir().map(|d| d.join("rustyfiles"))
+    dirs::config_dir().map(|d| d.join("filewarden"))
 }
 
 #[cfg(test)]

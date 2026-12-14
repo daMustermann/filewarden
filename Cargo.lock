@@ -7356,6 +7356,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "rf-agent"
+version = "1.2.2"
+dependencies = [
+ "rf-ai",
+ "serde_json",
+]
+
+[[package]]
+name = "rf-ai"
+version = "1.2.2"
+dependencies = [
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
 name = "rf-app"
 version = "1.2.2"
 dependencies = [
@@ -7377,6 +7393,8 @@ dependencies = [
  "png 0.18.1",
  "raw-window-handle",
  "resvg 0.46.0",
+ "rf-agent",
+ "rf-ai",
  "rf-archive",
  "rf-convert",
  "rf-core",

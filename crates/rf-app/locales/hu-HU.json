@@ -642,7 +642,6 @@
  "44eefb21": "Adott oldalak",
  "8abfda23": "Akkor nyílik meg, ha az „Adott oldalak megnyitása” van kiválasztva.",
  "105a7f91": "Jelenleg megnyitott lapok használata",
- "76ce6444": "Mindig az újonnan megnyitott lapra váltson",
  "714b676f": "Osztott panel",
  "abb07624": "Új lapok megnyitása osztott panelen",
  "6b2a49a2": "Osztott panel tájolása",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Javaslatok",
  "7e7497ff": "Egysoros javaslat az ablak alján, ha segíthet: mindegyik egyszer, naponta legfeljebb egy",
  "19595131": "Parancsikonok létrehozása itt",
- "390404ff": "Windows-ikonok az oldalsávon",
- "523f5292": "A Windows Fájkezelő ikonjai az oldalsáv sorain",
  "2fd3de4f": "A parancsikon módosításához kattintson egy parancsra, majd nyomja meg az új billentyűket (Esc: mégse, Delete: nincs parancsikon). A ↺ visszaállítja az alapértelmezettet.",
  "dd1f0ca0": "Az alkalmazás ikonja a bélyegképeken",
  "a3f1d4dd": "Rácsnézetben a fájlt megnyitó alkalmazás kis ikonja a bélyegkép sarkában",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Máshonnan megnyitott mappák",
  "6391aa62": "A Win+E, az asztal, a Intéző helyett megnyíló mappák és más programok: a megnyitott ablak új lapján vagy saját ablakukban nyílnak meg.",
  "1208ad41": "Egy sáv, amíg az ablak maximalizálva van",
- "3b7db618": "Mindig egy sáv",
- "73e85597": "Egy sávnál a három sziget egyetlen, a teljes képernyőn átnyúló sávvá áll össze: csak akkor, ha az ablak maximalizálva van, vagy mindig. A sáv megjelenését a „Dock háttere maximalizált állapotban” beállítás adja. A „Ablakok ne kerüljenek a Dock alá” beállítás bekapcsolt állapotában működik, teljes képernyőn és automatikus elrejtésnél továbbra is elrejtődik."
+ "3b7db618": "Mindig egy sáv"
 }

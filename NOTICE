@@ -1,0 +1,15 @@
+Filewarden
+==========
+
+Filewarden is a fork of rustyfiles, with an AI assistant as its first feature.
+
+Original work: rustyfiles, Copyright (c) Özer Güzel and contributors.
+Source: https://github.com/gelenmedya/rustyfiles
+License: MIT (see LICENSE)
+
+Changes in this fork: the assistant panel, OpenAI-compatible client (crates/rf-ai),
+file tools and plans (crates/rf-agent), the `?` address query, the rebrand, and the
+settings for endpoints, keys and privacy.
+
+rustyfiles and Filewarden are independent projects. Filewarden is not endorsed by
+the rustyfiles authors.

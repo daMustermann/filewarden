@@ -642,7 +642,6 @@
  "44eefb21": "Specifika sidor",
  "8abfda23": "Öppnas när \"Öppna specifika sidor\" är markerat.",
  "105a7f91": "Använd de flikar som är öppna just nu",
- "76ce6444": "Växla alltid till den nyöppnade fliken",
  "714b676f": "Dubbel panel",
  "abb07624": "Öppna nya flikar i dubbel panel",
  "6b2a49a2": "Orientering för dubbel panel",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Förslag",
  "7e7497ff": "Ett förslag på en rad längst ner i fönstret när det skulle hjälpa: var och en en gång, högst ett om dagen",
  "19595131": "Skapa genvägar här",
- "390404ff": "Windows-ikoner i sidofältet",
- "523f5292": "Windows Utforskarens ikoner på sidofältets rader",
  "2fd3de4f": "Klicka på ett kommando och tryck på de nya tangenterna för att ändra en genväg (Esc: avbryt, Delete: ingen genväg). ↺ återställer standardvärdet.",
  "dd1f0ca0": "Appens ikon på miniatyrer",
  "a3f1d4dd": "I rutnätet visas appens lilla ikon, den som öppnar filen, i hörnet på dess miniatyr",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Mappar som öppnats på annat håll",
  "6391aa62": "Win+E, skrivbordet, mappar som öppnas i stället för Utforskaren och andra program: de öppnas i en ny flik i det öppna fönstret, eller i ett eget fönster.",
  "1208ad41": "En rad när ett fönster är maximerat",
- "3b7db618": "Alltid en rad",
- "73e85597": "Med en rad förenas de tre öarna till en rad över hela skärmen: endast när ett fönster är maximerat, eller alltid. Hur raden ser ut styrs av \"Dockans bakgrund när fönstret är maximerat\". Det fungerar när \"Hindra fönster från att hamna under Dock\" är på, och den döljs fortfarande i helskärm och när den är automatiskt dold."
+ "3b7db618": "Alltid en rad"
 }

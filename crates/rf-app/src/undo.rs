@@ -3,6 +3,7 @@
 
 use crate::t;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use gpui_kit::*;
 use parking_lot::Mutex;
@@ -22,11 +23,52 @@ pub enum UndoOp {
     Flattened { dir: PathBuf, rec: crate::ops::Flattened },
     /// One run of the folder organizer (all its moves, renames and recycled files).
     Organized { rec: crate::organizer::Record },
+    /// One applied assistant plan: its successful steps, oldest first. Undo takes them all
+    /// back as one operation, and only while this plan is the newest entry.
+    Plan { id: u64, ops: Vec<UndoOp> },
 }
 
 static STACK: Mutex<Vec<UndoOp>> = Mutex::new(Vec::new());
 static REDO: Mutex<Vec<UndoOp>> = Mutex::new(Vec::new());
+static NEXT_PLAN: AtomicU64 = AtomicU64::new(1);
 const MAX: usize = 50;
+
+/// Records an applied assistant plan as one undo entry and gives it an id.
+pub fn push_plan(ops: Vec<UndoOp>) -> u64 {
+    let id = NEXT_PLAN.fetch_add(1, Ordering::Relaxed);
+    push(UndoOp::Plan { id, ops });
+    id
+}
+
+/// Takes the plan back if it is still the newest entry. False leaves the stack as it
+/// was: a newer action (or another window's plan) must not be undone by its button.
+pub fn undo_plan(id: u64, cx: &mut App) -> bool {
+    let op = {
+        let mut s = STACK.lock();
+        if top_is_plan(&s, id) { s.pop() } else { None }
+    };
+    match op {
+        Some(op) => {
+            undo_op(op, cx);
+            true
+        }
+        None => false,
+    }
+}
+
+/// Whether the newest entry is the plan the panel's button was made for.
+fn top_is_plan(stack: &[UndoOp], id: u64) -> bool {
+    matches!(stack.last(), Some(UndoOp::Plan { id: top, .. }) if *top == id)
+}
+
+/// The steps of a plan on the stack, for tests (a failed step must not be in it).
+#[cfg(test)]
+pub(crate) fn plan_len(id: u64) -> Option<usize> {
+    STACK.lock().iter().rev().find_map(|op| match op {
+        UndoOp::Plan { id: held, ops } if *held == id => Some(ops.len()),
+        _ => None,
+    })
+}
 
 /// Records a new user operation (a new operation drops whatever could be redone).
 pub fn push(op: UndoOp) {
@@ -48,6 +90,7 @@ fn label(op: &UndoOp) -> &'static str {
         UndoOp::Recycled { .. } => t!("Silme"),
         UndoOp::Flattened { .. } => t!("Klasörü düzleştirme"),
         UndoOp::Organized { .. } => t!("Düzenleme"),
+        UndoOp::Plan { .. } => t!("Plan"),
     }
 }
 
@@ -94,6 +137,14 @@ mod tests {
         assert!(!top_made(&[copy.clone(), UndoOp::Created { path: PathBuf::from(r"C:\rf-test-card\other") }], &made));
         assert!(top_made(&[bin, copy], &made));
     }
+
+    #[test]
+    fn a_plan_button_is_dead_once_something_else_is_on_top() {
+        let plan = UndoOp::Plan { id: 7, ops: vec![UndoOp::Created { path: PathBuf::from(r"C:\x") }] };
+        assert!(super::top_is_plan(std::slice::from_ref(&plan), 7));
+        assert!(!super::top_is_plan(std::slice::from_ref(&plan), 8), "another plan's id");
+        assert!(!super::top_is_plan(&[plan, UndoOp::Created { path: PathBuf::from(r"C:\y") }], 7), "a newer action");
+    }
 }
 
 /// Takes one folder organizer run off the undo stack (the "Geri al" button of its Status Center row
@@ -120,6 +171,11 @@ fn undo_op(op: UndoOp, cx: &mut App) {
     if !matches!(op, UndoOp::Created { .. } | UndoOp::CreatedAll { .. }) {
         REDO.lock().push(op.clone());
     }
+    run_undo(op, cx);
+}
+
+/// The inverse of one record, without touching the stacks: a plan calls it for every step.
+fn run_undo(op: UndoOp, cx: &mut App) {
     match op {
         UndoOp::Renamed { from, to } => {
             let name = from.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -167,7 +223,71 @@ fn undo_op(op: UndoOp, cx: &mut App) {
             crate::status_center::start(cx, format!("{} {name}", t!("Geri alınıyor: düzleştirme →")), move |_| crate::ops::unflatten(&rec));
         }
         UndoOp::Organized { rec } => crate::organizer::undo_run(rec, None, cx),
+        UndoOp::Plan { ops, .. } => undo_plan_steps(ops, cx),
     }
+}
+
+/// One ordered job for a plan's inverse: a move back must finish before the folder it
+/// came from is deleted. The Status Center shows one card for the whole plan.
+fn undo_plan_steps(ops: Vec<UndoOp>, cx: &mut App) {
+    crate::status_center::start(cx, format!("{} {}", t!("Geri al"), t!("Plan")), move |_| {
+        #[cfg(windows)]
+        rf_win::shell::ensure_com();
+        for step in ops.into_iter().rev() {
+            undo_step_now(step)?;
+        }
+        Ok(true)
+    });
+}
+
+/// The inverse of one plan step, on the job's own thread, in order.
+fn undo_step_now(step: UndoOp) -> anyhow::Result<()> {
+    match step {
+        UndoOp::Renamed { from, to } => {
+            let name = from.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            anyhow::ensure!(rf_win::fileops::rename(&to, &name)?, "the rename could not be taken back");
+        }
+        UndoOp::Created { path } => {
+            rf_win::fileops::delete(&[path], false)?;
+        }
+        UndoOp::CreatedAll { paths } => {
+            rf_win::fileops::delete(&paths, false)?;
+        }
+        UndoOp::Transferred { kind: Transfer::Copy, pairs } => {
+            let made: Vec<PathBuf> = pairs.into_iter().map(|(_, dst)| dst).collect();
+            rf_win::fileops::delete(&made, false)?;
+        }
+        UndoOp::Transferred { kind: Transfer::Move, pairs } => {
+            let mut groups: std::collections::BTreeMap<PathBuf, Vec<PathBuf>> = Default::default();
+            for (src, dst) in pairs {
+                if let Some(parent) = src.parent() {
+                    groups.entry(parent.to_path_buf()).or_default().push(dst);
+                }
+            }
+            for (dir, items) in groups {
+                anyhow::ensure!(rf_win::fileops::transfer(Transfer::Move, &items, &dir)?, "a move could not be taken back");
+            }
+        }
+        UndoOp::Recycled { pairs } => {
+            let r = rf_win::recycle::restore_moved(&pairs, &|| false);
+            if !r.taken.is_empty() {
+                let wanted: Vec<String> = r.taken.iter().map(|(_, bin)| bin.to_string_lossy().into_owned()).collect();
+                let items = rf_win::recycle::items_by_keys(&wanted)?;
+                anyhow::ensure!(items.len() == wanted.len(), "the items were not found in the Recycle Bin");
+                rf_win::recycle::restore(&items)?;
+            }
+            anyhow::ensure!(r.done > 0 || !r.taken.is_empty() || r.gone == 0, "the items were not found in the Recycle Bin");
+        }
+        UndoOp::Flattened { .. } | UndoOp::Organized { .. } => {
+            anyhow::bail!("this kind of step is not undone inside a plan")
+        }
+        UndoOp::Plan { ops, .. } => {
+            for step in ops.into_iter().rev() {
+                undo_step_now(step)?;
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Repeats the last undone operation.
@@ -175,6 +295,11 @@ pub fn redo(cx: &mut App) {
     let Some(op) = REDO.lock().pop() else { return };
     // it becomes undoable again
     STACK.lock().push(op.clone());
+    run_redo(op, cx);
+}
+
+/// The forward direction of one record, without touching the stacks.
+fn run_redo(op: UndoOp, cx: &mut App) {
     match op {
         UndoOp::Renamed { from, to } => {
             let name = to.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -202,5 +327,52 @@ pub fn redo(cx: &mut App) {
             crate::status_center::start(cx, format!("{} {name}", t!("Yineleniyor: düzleştirme →")), move |_| crate::ops::reflatten(&rec));
         }
         UndoOp::Organized { rec } => crate::organizer::redo_run(rec, cx),
+        UndoOp::Plan { ops, .. } => redo_plan_steps(ops, cx),
     }
+}
+
+/// The forward direction of a whole plan as one ordered job.
+fn redo_plan_steps(ops: Vec<UndoOp>, cx: &mut App) {
+    crate::status_center::start(cx, format!("{} {}", t!("Yinele"), t!("Plan")), move |_| {
+        #[cfg(windows)]
+        rf_win::shell::ensure_com();
+        for step in ops {
+            redo_step_now(step)?;
+        }
+        Ok(true)
+    });
+}
+
+fn redo_step_now(step: UndoOp) -> anyhow::Result<()> {
+    match step {
+        UndoOp::Renamed { from, to } => {
+            let name = to.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            anyhow::ensure!(rf_win::fileops::rename(&from, &name)?, "the rename could not be repeated");
+        }
+        UndoOp::Created { .. } | UndoOp::CreatedAll { .. } => {}
+        UndoOp::Transferred { kind, pairs } => {
+            let mut groups: std::collections::BTreeMap<PathBuf, Vec<PathBuf>> = Default::default();
+            for (src, dst) in pairs {
+                if let Some(parent) = dst.parent() {
+                    groups.entry(parent.to_path_buf()).or_default().push(src);
+                }
+            }
+            for (dir, items) in groups {
+                anyhow::ensure!(rf_win::fileops::transfer(kind, &items, &dir)?, "a copy or move could not be repeated");
+            }
+        }
+        UndoOp::Recycled { pairs } => {
+            let paths: Vec<PathBuf> = pairs.into_iter().map(|(orig, _)| orig).collect();
+            rf_win::fileops::delete(&paths, false)?;
+        }
+        UndoOp::Flattened { .. } | UndoOp::Organized { .. } => {
+            anyhow::bail!("this kind of step is not repeated inside a plan")
+        }
+        UndoOp::Plan { ops, .. } => {
+            for step in ops {
+                redo_step_now(step)?;
+            }
+        }
+    }
+    Ok(())
 }

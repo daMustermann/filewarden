@@ -642,7 +642,6 @@
  "44eefb21": "Konkrétne stránky",
  "8abfda23": "Otvorí sa, keď je vybraté „Otvoriť konkrétne stránky“.",
  "105a7f91": "Použiť aktuálne otvorené karty",
- "76ce6444": "Vždy prepnúť na novootvorenú kartu",
  "714b676f": "Dvojitý panel",
  "abb07624": "Otvárať nové karty v dvojitom paneli",
  "6b2a49a2": "Orientácia dvojitého panela",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Odporúčania",
  "7e7497ff": "Jednoriadkové odporúčanie v päte okna, keď pomôže: každé len raz, najviac jedno denne",
  "19595131": "Vytvoriť odkazy tu",
- "390404ff": "Ikony systému Windows na bočnom paneli",
- "523f5292": "Ikony Prieskumníka systému Windows v riadkoch bočného panela",
  "2fd3de4f": "Ak chcete zmeniť skratku, kliknite na príkaz a stlačte nové klávesy (Esc: zrušiť, Delete: bez skratky). ↺ obnoví predvolenú.",
  "dd1f0ca0": "Ikona aplikácie na náhľadoch",
  "a3f1d4dd": "V mriežke malá ikona aplikácie, ktorá súbor otvára, v rohu jeho náhľadu",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Priečinky otvorené inde",
  "6391aa62": "Win+E, plocha, priečinky otvorené namiesto Prieskumníka a iných programov: otvoria sa na novej karte otvoreného okna alebo vo vlastnom okne.",
  "1208ad41": "Jedna lišta, keď je okno maximalizované",
- "3b7db618": "Vždy jedna lišta",
- "73e85597": "S jednou lištou sa tri ostrovy spoja do jednej lišty cez celú šírku obrazovky: iba keď je okno maximalizované, alebo vždy. Vzhľad lišty určuje „Pozadie docku pri maximalizácii“. Funguje, keď je zapnuté „Nepustiť okná pod Dock“, a stále sa skrýva na celú obrazovku a pri automatickom skrytí."
+ "3b7db618": "Vždy jedna lišta"
 }

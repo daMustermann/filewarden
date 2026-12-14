@@ -642,7 +642,6 @@
  "44eefb21": "Spesifieke bladsye",
  "8abfda23": "Maak oop wanneer „Maak spesifieke bladsye oop” gekies is.",
  "105a7f91": "Gebruik tans oop oortjies",
- "76ce6444": "Skakel altyd oor na die nuut geopende oortjie",
  "714b676f": "Dubbelruit",
  "abb07624": "Maak nuwe oortjies in dubbelruit oop",
  "6b2a49a2": "Dubbelruit-oriëntasie",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Voorstelle",
  "7e7497ff": "'n Eenreëlvoorstel onderaan die venster wanneer dit sou help: elk een keer, hoogstens een per dag",
  "19595131": "Skep kortpaaie hier",
- "390404ff": "Windows-ikone in die kantbalk",
- "523f5292": "Windows Verkenner se ikone op die kantbalk se rye",
  "2fd3de4f": "Om 'n kortpad te verander, klik op 'n opdrag en druk die nuwe sleutels (Esc: kanselleer, Delete: geen kortpad nie). ↺ herstel die verstek.",
  "dd1f0ca0": "Die program se ikoon op miniatuurs",
  "a3f1d4dd": "In die rooster, die klein ikoon van die program wat die lêer oopmaak, in die hoek van sy miniatuur",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Gidse wat van elders oopgemaak word",
  "6391aa62": "Win+E, die werkskerm, gidse wat in plaas van Verkenner en ander programme oopgemaak word: hulle maak oop in 'n nuwe oortjie van die oop venster, of in 'n eie venster.",
  "1208ad41": "Een balk terwyl 'n venster gemaksimeer is",
- "3b7db618": "Altyd een balk",
- "73e85597": "Met een balk smelt die drie eilande saam tot een balk oor die hele skerm: net terwyl 'Keer dat vensters onder die Dock gaan\"Dock-agtergrond wanneer gemaksimeer\"Dock-agtergrond wanneer gemaksimeer\"Hou vensters onder die dock uit\" aan is, en versteek steeds in volskerm en wanneer dit outomaties versteek is."
+ "3b7db618": "Altyd een balk"
 }

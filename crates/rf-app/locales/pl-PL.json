@@ -642,7 +642,6 @@
  "44eefb21": "Określone strony",
  "8abfda23": "Otwiera się po wybraniu opcji „Otwórz określone strony”.",
  "105a7f91": "Użyj aktualnie otwartych kart",
- "76ce6444": "Zawsze przełączaj na nowo otwartą kartę",
  "714b676f": "Podwójny widok",
  "abb07624": "Otwieraj nowe karty w trybie dwupanelowym",
  "6b2a49a2": "Orientacja dwóch paneli",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Propozycje",
  "7e7497ff": "Jednowierszowa podpowiedź u dołu okna, gdy może pomóc: każda raz, najwyżej jedna dziennie",
  "19595131": "Utwórz skróty tutaj",
- "390404ff": "Ikony Windows na pasku bocznym",
- "523f5292": "Ikony Eksploratora plików Windows w wierszach paska bocznego",
  "2fd3de4f": "Aby zmienić skrót, kliknij polecenie i naciśnij nowe klawisze (Esc: anuluj, Delete: brak skrótu). ↺ przywraca domyślny.",
  "dd1f0ca0": "Ikona aplikacji na miniaturach",
  "a3f1d4dd": "W siatce mała ikona aplikacji otwierającej plik, w rogu jego miniatury",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Foldery otwarte z innych miejsc",
  "6391aa62": "Win+E, pulpit, foldery otwierane zamiast Eksploratora i inne programy: otwierają się w nowej karcie otwartego okna albo we własnym oknie.",
  "1208ad41": "Jeden pasek, gdy okno jest zmaksymalizowane",
- "3b7db618": "Zawsze jeden pasek",
- "73e85597": "Przy jednym pasku trzy wyspy łączą się w jeden pasek na całej szerokości ekranu: tylko gdy okno jest zmaksymalizowane albo zawsze. Wygląd paska zależy od ustawienia „Tło Docka po zmaksymalizowaniu”. Działa, gdy opcja „Nie pozwalaj oknom wchodzić pod Dock” jest włączona, a pasek nadal chowa się w trybie pełnoekranowym i gdy dock jest automatycznie ukrywany."
+ "3b7db618": "Zawsze jeden pasek"
 }

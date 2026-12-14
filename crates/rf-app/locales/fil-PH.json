@@ -642,7 +642,6 @@
  "44eefb21": "Mga partikular na pahina",
  "8abfda23": "Magbubukas kapag napili ang \"Magbukas ng mga partikular na pahina\".",
  "105a7f91": "Gamitin ang mga kasalukuyang bukas na tab",
- "76ce6444": "Laging lumipat sa bagong bukas na tab",
  "714b676f": "Dual pane",
  "abb07624": "Buksan ang mga bagong tab sa dual pane",
  "6b2a49a2": "Oryentasyon ng dual pane",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Mga mungkahi",
  "7e7497ff": "Isang linyang mungkahi sa ibaba ng window kapag makakatulong ito: isang beses bawat isa, hanggang isa bawat araw",
  "19595131": "Gumawa ng mga shortcut dito",
- "390404ff": "Mga icon ng Windows sa sidebar",
- "523f5292": "Mga icon ng File Explorer ng Windows sa mga hilera ng sidebar",
  "2fd3de4f": "Para baguhin ang shortcut, i-click ang isang command at pindutin ang bagong mga key (Esc: kanselahin, Delete: walang shortcut). Ibinabalik ng ↺ ang default.",
  "dd1f0ca0": "Ang icon ng app sa mga thumbnail",
  "a3f1d4dd": "Sa grid, ang maliit na icon ng app na nagbubukas ng file, sa sulok ng thumbnail nito",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Mga folder na binuksan mula sa ibang lugar",
  "6391aa62": "Win+E, ang desktop, at mga folder na binubuksan sa halip na Explorer at ng iba pang programa: magbubukas ang mga ito sa bagong tab ng bukas na bintana, o sa sarili nilang bintana.",
  "1208ad41": "Isang bar habang naka-maximize ang bintana",
- "3b7db618": "Palaging isang bar",
- "73e85597": "Sa isang bar, magkakadikit ang tatlong isla bilang isang bar sa buong screen: kapag naka-maximize lamang ang isang bintana, o palagi. Ang itsura ng bar ay nakadepende sa \"Backdrop ng Dock kapag naka-maximize\". Gumagana ito habang naka-on ang \"Huwag hayaang pumailalim ang mga window sa Dock\", at nagtatago pa rin sa full screen at kapag awtomatikong nakatago."
+ "3b7db618": "Palaging isang bar"
 }

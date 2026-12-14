@@ -66,6 +66,229 @@ fn icon(l: L) -> MenuIcon {
     MenuIcon::Lucide(l)
 }
 
+/// The prompt in the user's language (German or English; the assistant answers in it).
+fn ai_prompt(de: &str, en: &str) -> String {
+    if crate::i18n::active().code().starts_with("de") { de.to_string() } else { en.to_string() }
+}
+
+/// The assistant's submenu: only when an endpoint and a model are set, and only for a
+/// real folder. A click sends the prompt at once; the model only plans, nothing runs.
+fn ai_menu(me: &Me, dir: &std::path::Path, items: &[PathBuf], cx: &mut Context<FolderView>) -> Option<Item> {
+    let ai = cx.global::<crate::settings::Settings>().ai.clone();
+    if !ai.ready() || !ai.menu || !dir.is_dir() || rf_win::ftp::is_remote(dir) {
+        return None;
+    }
+    // The panel works on the open folder: a search, tag, library or Home view has none.
+    if !matches!(cx.entity().read(cx).location(), Location::Path(_)) {
+        return None;
+    }
+    // A member of an archive has no file of its own.
+    if items.iter().any(|p| crate::archive_view::split(p).is_some() && !p.exists()) {
+        return None;
+    }
+    let single_dir = items.len() == 1 && items[0].is_dir();
+    let files: Vec<&PathBuf> = items.iter().filter(|p| p.is_file()).collect();
+    let category = |p: &PathBuf| {
+        let ext = p.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+        crate::icons::category_for_ext(&ext)
+    };
+    let all = |c: crate::icons::Category| !files.is_empty() && files.iter().all(|p| category(p) == c);
+    let any = |c: crate::icons::Category| files.iter().any(|p| category(p) == c);
+    // (the kinds `read_document` reads; a PDF is not one of them)
+    let office = |p: &PathBuf| {
+        p.extension().map(|e| e.to_string_lossy().to_ascii_lowercase()).is_some_and(|e| {
+            matches!(
+                e.as_str(),
+                "docx" | "docm" | "dotx" | "xlsx" | "xlsm" | "xltx" | "pptx" | "pptm" | "ppsx" | "potx" | "odt" | "ods" | "odp" | "ott"
+                    | "rtf" | "html" | "htm" | "xhtml" | "mht" | "mhtml"
+            )
+        })
+    };
+    let send = |label: &'static str, glyph: L, prompt: String| {
+        Item::action(label, icon(glyph), act(me, move |v, w, cx| {
+            crate::ai::panel::open_for_view_with(v, Some(prompt.clone()), true, w, cx)
+        }))
+    };
+    // Without tools the assistant can only chat; without change plans it can only read.
+    let can_read = ai.tools;
+    let can_plan = can_read && ai.allow_writes;
+    let ask = || Item::action(t!("Sor…"), icon(L::Sparkles), act(me, |v, w, cx| crate::ai::panel::open_for_view(v, w, cx)));
+    let options = || Item::action(t!("Seçenekler…"), icon(L::Settings), act(me, |v, w, cx| crate::ai::panel::open_settings_for_view(v, w, cx)));
+    let mut rows: Vec<Item> = Vec::new();
+    if !can_read {
+        rows.push(ask());
+        rows.push(options());
+        return Some(Item::sub("Filewarden", icon(L::Sparkles), rows));
+    }
+    if single_dir {
+        if can_plan {
+            rows.push(send(
+                t!("Bu klasörü düzenle"),
+                L::Folder,
+                ai_prompt(
+                    "Räume diesen Ordner auf. Sortiere die Dateien sinnvoll in Unterordner. Plane die Schritte; führe nichts sofort aus.",
+                    "Tidy up this folder. Sort the files into sensible subfolders. Plan the steps; do not run anything yet.",
+                ),
+            ));
+            rows.push(send(
+                t!("Klasörü içeriğe göre sırala"),
+                L::WandSparkles,
+                ai_prompt(
+                    "Sortiere diesen Ordner nach seinem Inhalt. Plane die Schritte; führe nichts sofort aus.",
+                    "Sort this folder by its content. Plan the steps; do not run anything yet.",
+                ),
+            ));
+        }
+        rows.push(send(
+            t!("Bu klasörde ne var?"),
+            L::List,
+            ai_prompt(
+                "Fasse zusammen, was in diesem Ordner ist. Nenne die wichtigsten Dateien und Ordner.",
+                "Summarize what is in this folder. Name the most important files and folders.",
+            ),
+        ));
+    } else if files.is_empty() {
+        if can_plan {
+        rows.push(send(
+            t!("Bu klasörü düzenle"),
+            L::Folder,
+            ai_prompt(
+                "Räume diesen Ordner auf. Sortiere die Dateien sinnvoll in Unterordner. Plane die Schritte; führe nichts sofort aus.",
+                "Tidy up this folder. Sort the files into sensible subfolders. Plan the steps; do not run anything yet.",
+            ),
+        ));
+        rows.push(send(
+            t!("Büyük ve eski dosyaları bul"),
+            L::Search,
+            ai_prompt(
+                "Finde große und alte Dateien in diesem Ordner und schlage vor, was in den Papierkorb kann. Plane die Schritte.",
+                "Find large and old files in this folder and suggest what can go to the Recycle Bin. Plan the steps.",
+            ),
+        ));
+        rows.push(send(
+            t!("Kopyaları bul"),
+            L::Copy,
+            ai_prompt(
+                "Finde Dateien mit gleichem Namen oder gleicher Größe in diesem Ordner und plane, die überzähligen in den Papierkorb zu legen.",
+                "Find files with the same name or size in this folder and plan to move the extra copies to the Recycle Bin.",
+            ),
+        ));
+        }
+    } else {
+        if all(crate::icons::Category::Image) {
+            if can_plan {
+                rows.push(send(
+                    t!("Fotoğrafları tarihe göre sırala"),
+                    L::Image,
+                    ai_prompt(
+                        "Sortiere die ausgewählten Fotos nach Datum in Unterordner (Jahr-Monat). Plane die Schritte.",
+                        "Sort the selected photos by date into subfolders (year-month). Plan the steps.",
+                    ),
+                ));
+                rows.push(send(
+                    t!("Fotoğrafları yeniden adlandır (tarih)"),
+                    L::Image,
+                    ai_prompt(
+                        "Benenne die ausgewählten Fotos nach ihrem Datum um (JJJJ-MM-TT_HHMMSS). Plane die Schritte.",
+                        "Rename the selected photos by their date (YYYY-MM-DD_HHMMSS). Plan the steps.",
+                    ),
+                ));
+            }
+            if files.len() == 1 && ai.vision {
+                rows.push(send(
+                    t!("Resmi açıkla"),
+                    L::Sparkles,
+                    ai_prompt(
+                        "Beschreibe das ausgewählte Bild kurz und nenne, was darauf zu sehen ist.",
+                        "Describe the selected image briefly and say what it shows.",
+                    ),
+                ));
+            }
+            if files.len() == 1 && ai.ocr {
+                rows.push(send(
+                    t!("Resimdeki metni oku"),
+                    L::FileSearch,
+                    ai_prompt(
+                        "Lies den Text im ausgewählten Bild und gib ihn wieder. Nutze dafür das Werkzeug read_image_text.",
+                        "Read the text in the selected image and give it back. Use the read_image_text tool.",
+                    ),
+                ));
+            }
+        }
+        if any(crate::icons::Category::Pdf) || any(crate::icons::Category::Document) {
+            if can_plan {
+                rows.push(send(
+                    t!("Faturaları bul"),
+                    L::FileText,
+                    ai_prompt(
+                        "Finde in diesem Ordner Rechnungen und plane, sie nach Jahr in einen Ordner Rechnungen zu verschieben.",
+                        "Find invoices in this folder and plan to move them into an Invoices folder, sorted by year.",
+                    ),
+                ));
+                rows.push(send(
+                    t!("Belgeleri yeniden adlandır"),
+                    L::FileText,
+                    ai_prompt(
+                        "Benenne die ausgewählten Dokumente klar und einheitlich um. Plane die Schritte.",
+                        "Rename the selected documents clearly and consistently. Plan the steps.",
+                    ),
+                ));
+            }
+            if files.len() == 1 && ai.read_documents && office(files[0]) {
+                rows.push(send(
+                    t!("Belge içeriğini özetle"),
+                    L::FileSearch,
+                    ai_prompt(
+                        "Fasse den Inhalt dieser Datei kurz zusammen. Nutze dafür das Werkzeug read_document.",
+                        "Summarize what is in this file. Use the read_document tool.",
+                    ),
+                ));
+            }
+        }
+        if can_plan && (any(crate::icons::Category::Audio) || any(crate::icons::Category::Video)) {
+            rows.push(send(
+                t!("Medyayı türe göre sırala"),
+                L::FileMusic,
+                ai_prompt(
+                    "Sortiere die ausgewählten Medien nach Typ (Fotos, Videos, Audio) in Unterordner. Plane die Schritte.",
+                    "Sort the selected media by type (photos, videos, audio) into subfolders. Plan the steps.",
+                ),
+            ));
+        }
+        if files.len() == 1 {
+            rows.push(send(
+                t!("Bu dosya ne?"),
+                L::FileText,
+                ai_prompt(
+                    "Erkläre kurz, was diese Datei ist und wozu sie dient.",
+                    "Explain briefly what this file is and what it is for.",
+                ),
+            ));
+        }
+        if can_plan && files.len() > 1 {
+            rows.push(send(
+                t!("Bu dosyaları yeniden adlandır…"),
+                L::FilePen,
+                ai_prompt(
+                    "Benenne diese Dateien klar und einheitlich um. Plane die Schritte.",
+                    "Rename these files clearly and consistently. Plan the steps.",
+                ),
+            ));
+            rows.push(send(
+                t!("Türe göre klasörlere ayır"),
+                L::FolderTree,
+                ai_prompt(
+                    "Sortiere die ausgewählten Dateien nach Typ in Unterordner. Plane die Schritte.",
+                    "Sort the selected files by type into subfolders. Plan the steps.",
+                ),
+            ));
+        }
+    }
+    rows.push(ask());
+    rows.push(options());
+    Some(Item::sub("Filewarden", icon(L::Sparkles), rows))
+}
+
 /// The lazy keys of the submenus the shell's worker leaves for later (`ShellItem::deferred` is the index).
 const DEFERRED_KEYS: [&str; rf_win::ctxmenu::MAX_DEFERRED] = ["shell-later-0", "shell-later-1", "shell-later-2", "shell-later-3"];
 
@@ -469,6 +692,9 @@ impl FolderView {
             let p = items[0].clone();
             v.push(Item::action(t!("Dosya konumunu aç"), icon(L::FolderOpen), act(me, move |v, _, cx| v.show_location(&p, cx))));
         }
+        if let Some(ai) = ai_menu(me, dir, items, cx) {
+            v.push(ai);
+        }
         v.push(Item::Separator);
         if mp.copy_path {
             // the same in quotation marks, as File Explorer's "Copy as path" gives it, beside the row (discussion 1033: pasting into a
@@ -505,7 +731,8 @@ impl FolderView {
             let sel = items.to_vec();
             v.push(Item::action(t!("Seçimle klasör oluştur"), icon(L::FolderInput), act(me, move |v, _, cx| v.folder_with_selection(sel.clone(), cx))));
         }
-        if full && single_dir && crate::archive_view::split(&target_dir).is_none() && !rf_win::ftp::is_remote(&target_dir) {
+        // (not behind Shift: the tree of what takes space is a main feature, not an extended command)
+        if single_dir && crate::archive_view::split(&target_dir).is_none() && !rf_win::ftp::is_remote(&target_dir) {
             let d = target_dir.clone();
             v.push(Item::action(t!("Disk kullanımını göster"), icon(L::ChartPie), act(me, move |_, _, cx| {
                 cx.emit(FolderEvent::OpenInNewTab(Location::DiskUsage(d.clone())))
@@ -848,10 +1075,14 @@ impl FolderView {
         if mp.refresh {
             v.push(Item::action(t!("Yenile"), icon(L::RotateCw), act(me, |v, _, cx| v.refresh(cx))).hint(crate::keymap_editor::menu_keys("Ctrl+R", cx)));
         }
+        if let Some(ai) = ai_menu(me, dir, &[], cx) {
+            v.push(ai);
+        }
         if cx.global::<crate::settings::Settings>().menu.select {
             v.push(Item::sub(t!("Seç"), icon(L::SquareCheck), select_items(me, !self.selected.is_empty(), self.is_compared(), cx)));
         }
         v.push(Item::Separator);
+
         // what Ctrl+Z and Ctrl+Y would do, when there is something (issue 55: Explorer's "Undo Delete")
         let (undo, redo) = crate::undo::next_labels();
         if undo.is_some() {

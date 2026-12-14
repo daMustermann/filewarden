@@ -148,7 +148,7 @@ pub fn bench_dir() -> PathBuf {
 /// Until 1.2.0 the speed test measured rustyfiles only from scratch, so a card put a cold rustyfiles beside an Arke or Files that
 /// was already running (a card shared on 2026-12-10: Arke 300 ms *, rustyfiles 509 ms).
 pub fn rustyfiles_warm_app() -> App {
-    let exe = std::env::current_exe().map(|p| p.with_file_name("rustyfiles.exe")).unwrap_or_default();
+    let exe = std::env::current_exe().map(|p| p.with_file_name("filewarden.exe")).unwrap_or_default();
     let cfg = bench_dir().join("rustyfiles-warm");
     App {
         kind: AppKind::Rustyfiles,
@@ -183,7 +183,7 @@ impl Drop for WarmCopy {
 
 /// rustyfiles itself, started fresh with its own settings folder.
 pub fn rustyfiles_app() -> App {
-    let exe = std::env::current_exe().map(|p| p.with_file_name("rustyfiles.exe")).unwrap_or_default();
+    let exe = std::env::current_exe().map(|p| p.with_file_name("filewarden.exe")).unwrap_or_default();
     let cfg = bench_dir().join("rustyfiles-settings");
     App {
         kind: AppKind::Rustyfiles,
@@ -730,7 +730,7 @@ mod live_100k {
     fn open_100k() {
         use rf_win::bench::{App, AppKind};
         let fresh = super::rustyfiles_app();
-        let others = std::process::Command::new("tasklist").args(["/FI", "IMAGENAME eq rustyfiles.exe", "/NH"]).output().map(|o| String::from_utf8_lossy(&o.stdout).contains("rustyfiles.exe")).unwrap_or(true);
+        let others = std::process::Command::new("tasklist").args(["/FI", "IMAGENAME eq filewarden.exe", "/NH"]).output().map(|o| String::from_utf8_lossy(&o.stdout).contains("filewarden.exe")).unwrap_or(true);
         assert!(!others, "a rustyfiles is running: the warm runs would go to it");
         let cfg = super::bench_dir().join("rustyfiles-warm");
         std::fs::create_dir_all(&cfg).unwrap();

@@ -11,6 +11,30 @@
   <a href="README.tr.md">Türkçe</a>
 </p>
 
+> ## Filewarden
+>
+> This repository is **Filewarden**, a fork of rustyfiles with an AI assistant as its
+> first feature. It talks to any OpenAI-compatible endpoint (llama.cpp, Ollama, LM Studio,
+> OpenAI, OpenRouter, vLLM) or to none at all: without an endpoint the file manager works
+> as before. Type `?` in the address bar to ask, or right-click a file or folder.
+>
+> The assistant reads Office documents (DOCX, XLSX, PPTX, ODF, RTF, HTML) and text in
+> images with Windows OCR, both on the PC. Everything is optional: the panel's options
+> switch the context menu, file tools, document reading, OCR and change plans on or off.
+> Changes are plans first: the assistant proposes, **Apply** runs. Moves and copies use
+> the app's engine, deletes go to the Recycle Bin, and one click takes a whole plan back.
+> Setup, options, privacy and limits: [docs/ai.md](docs/ai.md).
+>
+> Two more main features come from the upstream app and are documented here:
+> [disk usage](docs/disk-usage.md) (a TreeSize-like Treemap, the largest folders first)
+> and [name-index search](docs/search.md) (instant results from local drives, with
+> Everything as a fallback when it runs). Search also reads **content**:
+> `inhalt:invoice` reads text files, Office documents and, when asked, text in
+> images. Searches can be saved under the search box, and each folder keeps its own
+> chat in the assistant.
+>
+> The rest of this README describes the upstream project.
+
 <img alt="rustyfiles: a file manager for Windows and macOS that never freezes. Written in Rust. Drawn as a rustyfiles window on a folder of 100,000 files, opened in 105 ms" src="docs/readme/cover.png" width="100%">
 
 <p align="center">

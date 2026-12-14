@@ -642,7 +642,6 @@
  "44eefb21": "Tietyt sivut",
  "8abfda23": "Avautuu, kun ”Avaa tietyt sivut” on valittuna.",
  "105a7f91": "Käytä tällä hetkellä avoimia välilehtiä",
- "76ce6444": "Siirry aina uuteen avattuun välilehteen",
  "714b676f": "Kaksiruutuinen näkymä",
  "abb07624": "Avaa uudet välilehdet kaksoisruudussa",
  "6b2a49a2": "Kaksoisruudun suunta",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Ehdotukset",
  "7e7497ff": "Yhden rivin ehdotus ikkunan alareunassa, kun siitä on apua: kerran kutakin, enintään yksi päivässä",
  "19595131": "Luo pikakuvakkeet tähän",
- "390404ff": "Windowsin kuvakkeet sivupalkissa",
- "523f5292": "Windowsin Resurssienhallinnan kuvakkeet sivupalkin riveillä",
  "2fd3de4f": "Pikanäppäimen muuttamiseksi napsauta komentoa ja paina uusia näppäimiä (Esc: peruuta, Delete: ei pikanäppäintä). ↺ palauttaa oletuksen.",
  "dd1f0ca0": "Sovelluksen kuvake pikkukuvissa",
  "a3f1d4dd": "Ruudukossa pieni kuvake sovelluksesta, joka avaa tiedoston, pikkukuvan kulmassa",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Muualta avatut kansiot",
  "6391aa62": "Win+E, työpöytä, Resurssienhallinnan sijaan avatut kansiot ja muut ohjelmat: ne avautuvat avoimen ikkunan uuteen välilehteen tai omaan ikkunaansa.",
  "1208ad41": "Yksi palkki, kun ikkuna on suurennettu",
- "3b7db618": "Aina yksi palkki",
- "73e85597": "Yhdellä palkilla kolme saarekettä yhdistyvät yhdeksi palkiksi koko näytön leveydelle: vain kun ikkuna on suurennettu tai aina. Palkin ulkoasu tulee kohdasta \"Dockin tausta suurennettuna\". Toimii, kun \"Estä ikkunoita menemästä Dockin alle\" on päällä, ja palkki piiloutuu yhä koko näytön tilassa ja kun automaattinen piilotus on päällä."
+ "3b7db618": "Aina yksi palkki"
 }

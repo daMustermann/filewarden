@@ -642,7 +642,6 @@
  "44eefb21": "Konkrétní stránky",
  "8abfda23": "Otevře se, když je vybráno „Otevřít konkrétní stránky“.",
  "105a7f91": "Použít aktuálně otevřené karty",
- "76ce6444": "Vždy přepnout na nově otevřenou kartu",
  "714b676f": "Dvojitý panel",
  "abb07624": "Otevírat nové karty ve dvou panelech",
  "6b2a49a2": "Orientace dvou panelů",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Doporučení",
  "7e7497ff": "Jednořádkové doporučení v dolní části okna, když pomůže: každé jednou, nejvýše jedno denně",
  "19595131": "Vytvořit zde zástupce",
- "390404ff": "Ikony systému Windows v postranním panelu",
- "523f5292": "Ikony Průzkumníka Windows u řádků postranního panelu",
  "2fd3de4f": "Chcete-li změnit klávesovou zkratku, klikněte na příkaz a stiskněte nové klávesy (Esc: zrušit, Delete: bez zkratky). ↺ obnoví výchozí.",
  "dd1f0ca0": "Ikona aplikace na náhledech",
  "a3f1d4dd": "V mřížce malá ikona aplikace, která soubor otevírá, v rohu jeho náhledu",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Složky otevřené odjinud",
  "6391aa62": "Win+E, plocha, složky otevřené místo Průzkumníka a jiné programy: otevírají se na nové kartě otevřeného okna nebo v jeho vlastním okně.",
  "1208ad41": "Jeden pruh, když je okno maximalizované",
- "3b7db618": "Vždy jeden pruh",
- "73e85597": "S jedním pruhem se tři ostrovy spojí do jednoho pruhu přes celou obrazovku: jen když je okno maximalizované, nebo vždy. Vzhled pruhu se řídí nastavením „Pozadí Docku při maximalizaci“. Funguje, když je zapnuto „Nenechat okna zajet pod Dock“, a stále se skrývá na celou obrazovku a při automatickém skrývání."
+ "3b7db618": "Vždy jeden pruh"
 }

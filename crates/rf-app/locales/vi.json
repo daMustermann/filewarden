@@ -642,7 +642,6 @@
  "44eefb21": "Các trang cụ thể",
  "8abfda23": "Mở khi chọn \"Mở các trang cụ thể\".",
  "105a7f91": "Dùng các thẻ đang mở",
- "76ce6444": "Luôn chuyển sang thẻ vừa mở",
  "714b676f": "Chế độ hai ngăn",
  "abb07624": "Mở thẻ mới ở chế độ hai ngăn",
  "6b2a49a2": "Hướng hai ngăn",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Gợi ý",
  "7e7497ff": "Một gợi ý một dòng ở cuối cửa sổ khi nó có ích: mỗi gợi ý một lần, tối đa một gợi ý mỗi ngày",
  "19595131": "Tạo lối tắt tại đây",
- "390404ff": "Biểu tượng Windows trên thanh bên",
- "523f5292": "Biểu tượng của Trình khám phá tệp Windows trên các hàng của thanh bên",
  "2fd3de4f": "Để đổi phím tắt, nhấp một lệnh rồi nhấn tổ hợp phím mới (Esc: hủy, Delete: không có phím tắt). ↺ khôi phục mặc định.",
  "dd1f0ca0": "Biểu tượng của ứng dụng trên ảnh thu nhỏ",
  "a3f1d4dd": "Trong lưới, biểu tượng nhỏ của ứng dụng mở tệp, ở góc ảnh thu nhỏ",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Thư mục mở từ nơi khác",
  "6391aa62": "Win+E, màn hình nền, các thư mục mở thay cho File Explorer và các chương trình khác: chúng mở trong thẻ mới của cửa sổ đang mở, hoặc trong một cửa sổ riêng.",
  "1208ad41": "Một thanh khi cửa sổ được phóng to",
- "3b7db618": "Luôn luôn một thanh",
- "73e85597": "Với một thanh, ba đảo sẽ nối thành một thanh chạy suốt chiều rộng màn hình: chỉ khi cửa sổ được phóng to, hoặc luôn luôn. Thanh trông như thế nào do \"Nền Dock khi phóng to\" quyết định. Tính năng này hoạt động khi \"Không cho cửa sổ chui xuống dưới Dock\" đang bật, và vẫn ẩn khi toàn màn hình hoặc khi Dock tự ẩn."
+ "3b7db618": "Luôn luôn một thanh"
 }

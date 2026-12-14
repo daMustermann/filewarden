@@ -876,6 +876,8 @@ enum Msg {
     ShellTrail(Vec<(String, String)>),
     /// What a search is doing now, shown while it runs (issue 67: the steps are shown, so a slow search is understood).
     Stage(SearchStage),
+    /// How far a content search (`inhalt:`) is: files looked at, hits, and whether the cap cut it short.
+    Content { scanned: usize, hits: usize, truncated: bool },
     Done(Result<usize, String>),
 }
 
@@ -890,6 +892,8 @@ pub(crate) enum SearchStage {
     WindowsSilent,
     /// The disk is walked (no index covers the folder).
     Walk,
+    /// The text inside files is read (`inhalt:`).
+    Content,
 }
 
 impl SearchStage {
@@ -899,6 +903,7 @@ impl SearchStage {
             SearchStage::Windows => crate::t!("Windows Search'e soruluyor…"),
             SearchStage::WindowsSilent => crate::t!("Windows Search cevap vermedi, disk taranıyor…"),
             SearchStage::Walk => crate::t!("Disk taranıyor…"),
+            SearchStage::Content => crate::t!("Inhalt wird gelesen…"),
         }
     }
 }
@@ -1169,6 +1174,8 @@ pub struct FolderView {
     pub(crate) shell_trail: Vec<(String, String)>,
     /// The step of the search under way (`Msg::Stage`), cleared when it is done.
     pub(crate) search_stage: Option<SearchStage>,
+    /// A content search's progress: files looked at, hits, cut short.
+    pub(crate) content_report: Option<(usize, usize, bool)>,
     pub(crate) visible: Vec<u32>,
     /// The entries in sort order, for the sort and the entries generation it was made with.
     sorted_cache: Option<(SortSpec, u64, Arc<Vec<u32>>)>,
@@ -1628,6 +1635,7 @@ impl FolderView {
             shell_title: None,
             shell_trail: Vec::new(),
             search_stage: None,
+            content_report: None,
             visible: Vec::new(),
             sort: SortSpec {
                 key: prefs.default_sort,
@@ -2409,6 +2417,15 @@ impl FolderView {
         cx.notify();
     }
 
+    /// Stops a running search (the status bar's Stop button). The workers check this
+    /// flag between files; the listing ends and says so.
+    pub fn stop_search(&mut self, cx: &mut Context<Self>) {
+        if self.loading {
+            self.cancel.store(true, Ordering::Relaxed);
+            cx.notify();
+        }
+    }
+
     pub fn refresh(&mut self, cx: &mut Context<Self>) {
         // (a customised folder's icon may have changed without its time or attributes: ask for those again)
         crate::image_cache::refresh_folder_icons();
@@ -2949,6 +2966,7 @@ impl FolderView {
             self.shell_title = None;
             self.shell_trail.clear();
             self.search_stage = None;
+            self.content_report = None;
             self.visible.clear();
             self.selected.clear();
             self.cursor = None;
@@ -3198,6 +3216,13 @@ impl FolderView {
         } else if let Location::Search { root, query } = self.location().clone() {
             let include_hidden = self.filter.show_hidden;
             let use_index = cx.global::<crate::settings::Settings>().search_index;
+            // "inhalt:wort": the text inside files, not their names. Office text comes
+            // from the assistant's reader; OCR only when the user switched it on.
+            let content = crate::content_search::needle(&query);
+            let content_options = {
+                let s = cx.global::<crate::settings::Settings>();
+                crate::content_search::Options { documents: s.search_contents_documents, ocr: s.search_contents_ocr }
+            };
             // "tag:Kırmızı" / "etiket:kırmızı": tagged items under this folder (Files' tag: query)
             let tag_paths: Option<Vec<PathBuf>> = {
                 let lower = rf_core::entry::fold_case(&query);
@@ -3242,6 +3267,58 @@ impl FolderView {
                         let n = es.len();
                         let _ = tx.unbounded_send(Msg::Hits(es, ps));
                         let _ = tx.unbounded_send(Msg::Done(Ok(n)));
+                        return;
+                    }
+                    if let Some(needle) = content {
+                        let _ = tx.unbounded_send(Msg::Stage(SearchStage::Content));
+                        let started = std::time::Instant::now();
+                        let mut batch: Vec<(Entry, Arc<std::path::Path>)> = Vec::new();
+                        let report = crate::content_search::find(
+                            &root,
+                            &needle,
+                            content_options,
+                            include_hidden,
+                            &cancel,
+                            &mut |hit| {
+                                #[cfg(windows)]
+                                use std::os::windows::fs::MetadataExt;
+                                let Ok(m) = std::fs::metadata(&hit.path) else { return };
+                                let ms = |t: std::io::Result<std::time::SystemTime>| {
+                                    t.ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |d| d.as_millis() as i64)
+                                };
+                                #[cfg(windows)]
+                                let attrs = m.file_attributes();
+                                #[cfg(not(windows))]
+                                let attrs = 0u32;
+                                let (entry, parent) = tagged_hit(&hit.path, rf_core::EntryKind::File, m.len(), ms(m.modified()), ms(m.created()), attrs);
+                                batch.push((entry, parent));
+                                if batch.len() >= 64 {
+                                    let (es, ps) = std::mem::take(&mut batch).into_iter().unzip();
+                                    let _ = tx.unbounded_send(Msg::Hits(es, ps));
+                                }
+                            },
+                            &mut |r| {
+                                let _ = tx.unbounded_send(Msg::Content { scanned: r.scanned, hits: r.hits, truncated: r.truncated });
+                            },
+                        );
+                        let _ = tx.unbounded_send(Msg::Content {
+                            scanned: report.scanned,
+                            hits: report.hits,
+                            truncated: report.truncated || report.cancelled,
+                        });
+                        if !batch.is_empty() {
+                            let (es, ps) = batch.into_iter().unzip();
+                            let _ = tx.unbounded_send(Msg::Hits(es, ps));
+                        }
+                        log::info!(
+                            "content search: \"{needle}\" in {}: {} file(s) read, {} hit(s), {} in {:?}",
+                            root.display(),
+                            report.scanned,
+                            report.hits,
+                            if report.truncated { "cut short" } else { "complete" },
+                            started.elapsed()
+                        );
+                        let _ = tx.unbounded_send(Msg::Done(Ok(report.hits)));
                         return;
                     }
                     // 1. our name index (milliseconds) when it covers this folder
@@ -3494,6 +3571,7 @@ impl FolderView {
                 Msg::ShellName(n) => self.shell_title = Some(n),
                 Msg::ShellTrail(t) => self.shell_trail = t,
                 Msg::Stage(s) => self.search_stage = Some(s),
+                Msg::Content { scanned, hits, truncated } => self.content_report = Some((scanned, hits, truncated)),
                 Msg::Done(r) => {
                     done = true;
                     self.loading = false;
@@ -3702,7 +3780,7 @@ impl FolderView {
                         p.extend(b)
                     }
                 }
-                Msg::Hits(..) | Msg::Shell(..) | Msg::ShellKept(..) | Msg::ShellName(_) | Msg::ShellTrail(_) | Msg::Stage(_) => {}
+                Msg::Hits(..) | Msg::Shell(..) | Msg::ShellKept(..) | Msg::ShellName(_) | Msg::ShellTrail(_) | Msg::Stage(_) | Msg::Content { .. } => {}
                 Msg::Done(Err(e)) if e.contains("bulunamadı") => {
                     // The folder we are showing was deleted/renamed away: step up.
                     self.soft_pending = None;

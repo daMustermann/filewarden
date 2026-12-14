@@ -47,8 +47,8 @@ fn open_settings() {
         if rf_win::single_instance::send_to(&rf_win::single_instance::instance_name(), &ToApp::OpenSettings.encode()) {
             return;
         }
-        if let Ok(me) = std::env::current_exe() {
-            let _ = std::process::Command::new(me.with_file_name("rustyfiles.exe")).arg("--settings=directlook").spawn();
+        if let Some(exe) = rf_win::package::main_exe_beside_current() {
+            let _ = std::process::Command::new(exe).arg("--settings=directlook").spawn();
         }
     });
 }

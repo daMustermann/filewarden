@@ -642,7 +642,6 @@
  "44eefb21": "Halaman tertentu",
  "8abfda23": "Terbuka saat \"Buka halaman tertentu\" dipilih.",
  "105a7f91": "Gunakan tab yang sedang terbuka",
- "76ce6444": "Selalu beralih ke tab yang baru dibuka",
  "714b676f": "Panel Ganda",
  "abb07624": "Buka tab baru dalam panel ganda",
  "6b2a49a2": "Orientasi panel ganda",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Saran",
  "7e7497ff": "Saran satu baris di bagian bawah jendela saat dapat membantu: masing-masing sekali, paling banyak satu sehari",
  "19595131": "Buat pintasan di sini",
- "390404ff": "Ikon Windows di bilah samping",
- "523f5292": "Ikon File Explorer Windows pada baris bilah samping",
  "2fd3de4f": "Untuk mengubah pintasan, klik perintah lalu tekan tombol baru (Esc: batal, Delete: tanpa pintasan). ↺ memulihkan bawaan.",
  "dd1f0ca0": "Ikon aplikasi pada cuplikan",
  "a3f1d4dd": "Dalam kisi, ikon kecil aplikasi yang membuka file, di sudut cuplikannya",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Folder yang dibuka dari tempat lain",
  "6391aa62": "Win+E, desktop, folder yang dibuka menggantikan Explorer, dan program lain: folder dibuka di tab baru pada jendela yang sedang terbuka, atau di jendelanya sendiri.",
  "1208ad41": "Satu bilah saat jendela dimaksimalkan",
- "3b7db618": "Selalu satu bilah",
- "73e85597": "Dengan satu bilah, ketiga pulau menyatu menjadi satu bilah di seluruh layar: hanya saat jendela dimaksimalkan, atau selalu. Tampilannya mengikuti \"Latar Dock saat dimaksimalkan\". Ini bekerja saat \"Cegah jendela masuk ke bawah Dock\" aktif, dan tetap tersembunyi dalam layar penuh serta saat dok disembunyikan otomatis."
+ "3b7db618": "Selalu satu bilah"
 }

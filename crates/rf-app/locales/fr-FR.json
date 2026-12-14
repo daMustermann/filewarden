@@ -642,7 +642,6 @@
  "44eefb21": "Pages spécifiques",
  "8abfda23": "S'ouvre lorsque « Ouvrir des pages spécifiques » est sélectionné.",
  "105a7f91": "Utiliser les onglets actuellement ouverts",
- "76ce6444": "Toujours passer au nouvel onglet ouvert",
  "714b676f": "Double panneau",
  "abb07624": "Ouvrir les nouveaux onglets en double panneau",
  "6b2a49a2": "Orientation du double panneau",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Suggestions",
  "7e7497ff": "Une suggestion d'une ligne en bas de la fenêtre quand elle peut aider : chacune une seule fois, une par jour au maximum",
  "19595131": "Créer les raccourcis ici",
- "390404ff": "Icônes Windows dans la barre latérale",
- "523f5292": "Icônes de l'Explorateur Windows sur les lignes de la barre latérale",
  "2fd3de4f": "Pour modifier un raccourci, cliquez sur une commande puis appuyez sur les nouvelles touches (Esc : annuler, Delete : aucun raccourci). ↺ rétablit la valeur par défaut.",
  "dd1f0ca0": "L'icône de l'application sur les miniatures",
  "a3f1d4dd": "Dans la grille, la petite icône de l'application qui ouvre le fichier, dans le coin de sa miniature",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Dossiers ouverts depuis ailleurs",
  "6391aa62": "Win+E, le Bureau, les dossiers ouverts à la place de l'Explorateur et d'autres programmes : ils s'ouvrent dans un nouvel onglet de la fenêtre ouverte, ou dans une fenêtre à part.",
  "1208ad41": "Une seule barre quand une fenêtre est agrandie",
- "3b7db618": "Toujours une seule barre",
- "73e85597": "Avec une seule barre, les trois îlots se réunissent en une barre sur tout l'écran : seulement lorsqu'une fenêtre est agrandie, ou toujours. L'aspect de la barre vient de « Fond du Dock en mode agrandi ». Cela fonctionne lorsque « Empêcher les fenêtres de passer sous le Dock » est activé, et la barre reste masquée en plein écran et quand le Dock se masque automatiquement."
+ "3b7db618": "Toujours une seule barre"
 }

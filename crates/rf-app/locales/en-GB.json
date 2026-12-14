@@ -642,7 +642,6 @@
  "44eefb21": "Specific pages",
  "8abfda23": "Opens when \"Open specific pages\" is selected.",
  "105a7f91": "Use currently open tabs",
- "76ce6444": "Always switch to the newly opened tab",
  "714b676f": "Dual pane",
  "abb07624": "Open new tabs in dual pane",
  "6b2a49a2": "Dual pane orientation",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Suggestions",
  "7e7497ff": "A one-line suggestion at the window's foot when it would help: each once, at most one a day",
  "19595131": "Create shortcuts here",
- "390404ff": "Windows icons in the sidebar",
- "523f5292": "Windows File Explorer's icons on the sidebar's rows",
  "2fd3de4f": "To change a shortcut, click a command and press the new keys (Esc: cancel, Delete: no shortcut). ↺ restores the default.",
  "dd1f0ca0": "The app's icon on thumbnails",
  "a3f1d4dd": "In the grid, the small icon of the app that opens the file, in the corner of its thumbnail",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Folders opened from elsewhere",
  "6391aa62": "Win+E, the desktop, folders opened in place of File Explorer and other programs: they open in a new tab of the open window, or in a window of their own.",
  "1208ad41": "One bar while a window is maximised",
- "3b7db618": "Always one bar",
- "73e85597": "With one bar, the three islands join into one bar across the whole screen: only while a window is maximised, or always. How the bar looks comes from \"Dock backdrop when maximised\". It works while \"Keep windows from going under the dock\" is on, and still hides in full screen and when auto-hidden."
+ "3b7db618": "Always one bar"
 }

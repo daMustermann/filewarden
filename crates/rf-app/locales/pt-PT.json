@@ -642,7 +642,6 @@
  "44eefb21": "Páginas específicas",
  "8abfda23": "Abre quando \"Abrir páginas específicas\" está selecionado.",
  "105a7f91": "Usar os separadores abertos de momento",
- "76ce6444": "Mudar sempre para o separador recém-aberto",
  "714b676f": "Painel duplo",
  "abb07624": "Abrir novos separadores em painel duplo",
  "6b2a49a2": "Orientação do painel duplo",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Sugestões",
  "7e7497ff": "Uma sugestão de uma linha no rodapé da janela quando ajudar: cada uma uma vez, no máximo uma por dia",
  "19595131": "Criar atalhos aqui",
- "390404ff": "Ícones do Windows na barra lateral",
- "523f5292": "Ícones do Explorador de Ficheiros do Windows nas linhas da barra lateral",
  "2fd3de4f": "Para alterar um atalho, clique num comando e prima as novas teclas (Esc: cancelar, Delete: sem atalho). ↺ repõe o predefinido.",
  "dd1f0ca0": "O ícone da aplicação nas miniaturas",
  "a3f1d4dd": "Na grelha, o pequeno ícone da aplicação que abre o ficheiro, no canto da sua miniatura",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Pastas abertas a partir de outros locais",
  "6391aa62": "Win+E, o ambiente de trabalho, pastas abertas em vez do Explorador e de outros programas: abrem-se num novo separador da janela aberta ou numa janela própria.",
  "1208ad41": "Uma barra com a janela maximizada",
- "3b7db618": "Sempre uma barra",
- "73e85597": "Com uma barra, as três ilhas juntam-se numa única barra em todo o ecrã: só com a janela maximizada, ou sempre. O aspeto da barra vem de \"Fundo do Dock quando maximizado\". Funciona com \"Impedir que as janelas fiquem sob a Dock\" ativado, e continua a ocultar-se em ecrã completo e quando a Dock está oculta automaticamente."
+ "3b7db618": "Sempre uma barra"
 }

@@ -642,7 +642,6 @@
  "44eefb21": "Određene stranice",
  "8abfda23": "Otvara se kada je odabrano \"Otvori određene stranice\".",
  "105a7f91": "Koristi trenutno otvorene kartice",
- "76ce6444": "Uvijek prijeđi na novo otvorenu karticu",
  "714b676f": "Dvostruki panel",
  "abb07624": "Otvaraj nove kartice u dvostrukom panelu",
  "6b2a49a2": "Orijentacija dvostrukog panela",
@@ -2826,8 +2825,6 @@
  "e14d7a3b": "Prijedlozi",
  "7e7497ff": "Kratki prijedlog na dnu prozora kada bi pomogao: svaki jednom, najviše jedan dnevno",
  "19595131": "Ovdje stvori prečace",
- "390404ff": "Windows ikone na bočnoj traci",
- "523f5292": "Ikone programa Windows File Explorer u recima bočne trake",
  "2fd3de4f": "Za promjenu prečaca kliknite naredbu i pritisnite nove tipke (Esc: odustani, Delete: bez prečaca). ↺ vraća zadano.",
  "dd1f0ca0": "Ikona aplikacije na sličicama",
  "a3f1d4dd": "U mreži, mala ikona aplikacije koja otvara datoteku, u kutu njezine sličice",
@@ -3161,6 +3158,5 @@
  "9308e44f": "Mape otvorene drugdje",
  "6391aa62": "Win+E, radna površina, mape otvorene umjesto Explorera i drugih programa: otvaraju se na novoj kartici otvorenoga prozora ili u vlastitom prozoru.",
  "1208ad41": "Jedna traka dok je prozor maksimiziran",
- "3b7db618": "Uvijek jedna traka",
- "73e85597": "S jednom trakom tri otočića spajaju se u jednu traku preko cijeloga zaslona: samo dok je prozor maksimiziran ili uvijek. Izgled trake određuje postavka „Pozadina Docka pri maksimiziranju”. Radi dok je uključena postavka „Spriječi da prozori idu ispod Docka”, a i dalje se sakriva u cijelom zaslonu i kad je automatski sakriven."
+ "3b7db618": "Uvijek jedna traka"
 }
