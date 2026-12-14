@@ -1,5 +1,7 @@
 # The shell host's gaps without Explorer (from the user's two trials)
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Facts from the trials of 2026-11-12 (the host ran as the only shell for minutes): the dock, the Start panel and the desktop worked;
 minimized windows showed as small bars at the bottom left; entries of Start answered "Sınıf kaydedilmemiş (0x80040154)"; the rf-win tests
 that use the shell's file engine never finished; an older process undid another writer's change of the settings; the glass fell back to

@@ -1,5 +1,7 @@
 # rustdecoder
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 rustyfiles' own video engine, replacing FilmCraft in DirectLook and the preview pane.
 
 ## Why

@@ -1,8 +1,8 @@
 # Theme folders
 
-A theme folder changes rustyfiles' colours and the icons of folders and files. Pick one in
+A theme folder changes Filewarden's colours and the icons of folders and files. Pick one in
 Settings › Appearance › Theme folder; "Open the themes folder" there shows where they live
-(`%APPDATA%\rustyfiles\themes\`, or the portable copy's own folder).
+(`%APPDATA%\filewarden\themes\`, or the portable copy's own folder).
 
 ```
 themes\
@@ -17,9 +17,9 @@ themes\
 
 ## Colours: `theme.toml`
 
-Two tables, `[dark]` and `[light]`, for rustyfiles' dark and light theme (one of them is enough).
+Two tables, `[dark]` and `[light]`, for Filewarden's dark and light theme (one of them is enough).
 Each key is one of the palette's colours, each value `#RRGGBB` or `#RRGGBBAA`. A colour you leave
-out keeps rustyfiles' own.
+out keeps Filewarden's own.
 
 ```toml
 [dark]
@@ -64,7 +64,7 @@ this theme folder's pictures win and the pack fills what this folder does not de
 
 ## Themes from the community
 
-People share their themes in the theme-sharing channel of the [rustyfiles Discord](https://discord.gg/K2banZ36zJ).
+Themes are local files. Filewarden does not upload them anywhere.
 Each theme goes in its own folder under `themes\` and pick it in Settings › Appearance › Theme folder.
 
 - [Catppuccin](https://discord.com/channels/1568794266015244319/1579612608552636537/1579626855357612043)

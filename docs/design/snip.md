@@ -1,5 +1,7 @@
 # Our own screen snip
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Win+Shift+S is answered by Explorer, so without Explorer there was no screen snip ("ekran alıntısı da çalışmıyor sanırım ... gerekiyorsa
 ekran alıntısını da biz yazalım rust ile"). This is ours. Status: built and tested without a screen; the overlay itself has NOT been seen
 on a monitor (the brief forbids showing a full-screen overlay while the user works).

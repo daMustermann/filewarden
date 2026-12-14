@@ -1,5 +1,7 @@
 # Jump lists (`rf_win::jumplists`, `jumplist_probe`)
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 What Windows' taskbar shows when you right-click an app's button: the app's Tasks ("New window"), the categories it wrote itself,
 the items pinned to it, and its Recent or Frequent documents. The dock and the Start panel will show the same, so the shell has to
 read them without Explorer's help. This is the data side only: **no interface, no removing of an item, no clearing, no pinning**.

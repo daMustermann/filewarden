@@ -1,5 +1,7 @@
 # Recycle Bin: delete for good, the bin's settings, the zip icon, and the shortcut key
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Four small gaps from `notes/EXPLORER-EKSIKLERI.md` section 3 (items 5 and 6). Nothing changes for a user who does not use
 them: every one is a new menu entry, button or field, and nothing runs at start-up.
 

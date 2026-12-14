@@ -1,5 +1,7 @@
 # The shell host and the desktop cover (experimental)
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Shell plan increments A1 (the host skeleton) and F4 (cover mode). Everything here is off unless asked for, and nothing here writes
 the registry, sets the shell window, registers a hotkey or touches Explorer's windows.
 

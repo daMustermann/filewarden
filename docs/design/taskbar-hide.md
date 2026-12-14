@@ -1,5 +1,7 @@
 # Hiding Explorer's taskbar while the dock runs (experimental, off by default)
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Shell plan increment E1 (rows B11 to B13 of section 1.2, section 6 "the safety net"). One switch on the dock's Settings page,
 "Windows görev çubuğunu gizle (deneysel)" / "Hide the Windows taskbar (experimental)", setting `shell_hide_taskbar`, default OFF. For a
 user who does not ask for it nothing changes: no thread, no window, no guard process, no file is written.

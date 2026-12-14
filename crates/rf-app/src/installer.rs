@@ -12,7 +12,7 @@ use velopack::{UpdateCheck, UpdateInfo, UpdateManager, VelopackApp};
 
 /// Filewarden's own feed. No releases exist yet, so a check finds nothing and the
 /// fork can never be replaced by an upstream rustyfiles build.
-pub const REPO: &str = "https://github.com/gelenmedya/filewarden";
+pub const REPO: &str = "https://github.com/daMustermann/filewarden";
 /// This fork has no update feed of its own yet.
 pub const UPDATES_ENABLED: bool = false;
 /// AppUserModelID of the installed app (Velopack names shortcuts "velopack.<pack id>").
@@ -707,9 +707,9 @@ mod tests {
             .tls_config(ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
             .build()
             .into();
-        let body = agent.get("https://api.github.com/repos/gelenmedya/rustyfiles/releases?per_page=1").call().unwrap().body_mut().read_to_string().unwrap();
+        let body = agent.get("https://api.github.com/repos/daMustermann/filewarden/releases?per_page=1").call().unwrap().body_mut().read_to_string().unwrap();
         println!("{} bytes", body.len());
-        assert!(body.contains("releases.win.json"));
+        assert!(body.starts_with('['));
     }
 
     #[test]

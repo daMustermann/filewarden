@@ -1,5 +1,7 @@
 # The folder tree in the navigation pane
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Explorer's navigation pane is a tree that opens and closes; rustyfiles' sidebar is a flat list (pins, drives, tags). This adds the
 tree as one more section of the sidebar, **off by default**. Nothing changes for a user who does not turn it on.
 

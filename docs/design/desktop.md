@@ -1,5 +1,7 @@
 # The desktop (experimental)
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 The desktop that rustyfiles draws itself: the wallpaper and the icons of the user's Desktop folder, one window per monitor, over
 Explorer's desktop (it comes with the dock's one switch, see `dock.md` "The one switch"; its own value `shell_desktop_cover` is only an
 override in the file; `docs/design/shell-host.md` has the windows, the z-order and the

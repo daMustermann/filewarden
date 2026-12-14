@@ -1,6 +1,6 @@
 # Filewarden: die KI-Funktionen
 
-Filewarden ist ein Fork von **rustyfiles** mit einem Assistenten als Hauptfunktion.
+Filewarden ist ein Dateimanager mit einem Assistenten als Hauptfunktion. Er baut auf dem MIT-lizenzierten Code von **rustyfiles** auf (siehe [NOTICE](../NOTICE)).
 Das Modell ist austauschbar: jeder **OpenAI-kompatible Endpunkt** geht, lokal oder
 extern. Ohne Endpunkt läuft die App wie ein normaler Dateimanager.
 

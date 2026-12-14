@@ -1,5 +1,7 @@
 # The shell host's keyboard layer (experimental, off by default)
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Shell plan increment B7 and the switcher's wiring (rows C5 and D9 of the plan's section 1.2). Two settings, each ONE switch on the
 dock's Settings page ("Dock", DENEYSEL), both off:
 

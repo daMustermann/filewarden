@@ -1,5 +1,7 @@
 # Columns for any Windows property
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Explorer lets the user add any property of the Windows property system to the Details view (dimensions, duration, artist, album,
 date taken, authors, bit rate, camera model ...) and sort and group by it. Music and photo folders need that. rustyfiles had
 fixed columns only (name, tags, modified, created, type, size, git, sync). This adds the others, off until the user asks.

@@ -1,5 +1,7 @@
 # The preview pane at the bottom
 
+> **Project note:** This page describes the inherited code base. Filewarden is built on the MIT-licensed rustyfiles code. Some names here are old: the current build uses `filewarden.exe` and `%APPDATA%\filewarden`. The `RUSTYFILES_*` environment variables keep their names.
+
 Explorer's details pane can sit at the bottom of the window; rustyfiles' preview pane was always at the right. This adds the
 bottom position as a setting. **The default is the right, and nothing about it changes**: a user who does not ask for the bottom
 sees the same pixels, the settings file gets no new key (`preview_position` and `preview_height` are written only when they are
