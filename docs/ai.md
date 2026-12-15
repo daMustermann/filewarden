@@ -121,6 +121,10 @@ die Option **Vorschaubilder senden** aus ist.
   nicht über Bedeutung.
 - Keine Hintergrundarbeit: das Modell plant, der Nutzer wendet an. Automatische
   Regeln sind Sache des Datei-Organizers, nicht des Assistenten.
+- Manche kleinen Modelle schreiben Werkzeugaufrufe als Text, zum Beispiel
+  `plan: list_files(path='C:\\Users\\me\\Downloads')`. Filewarden liest solche
+  Zeilen, ordnet bekannte Namen wie `list_files` dem echten Werkzeug `list_folder`
+  zu und führt den Aufruf aus. Ein Modell mit echten Tool-Aufrufen ist besser.
 - Kein Audit-Protokoll als JSONL und kein Modell-Download.
 - Die Chats im Panel gelten für die geöffnete Sitzung; sie werden nicht gespeichert.
 - Noch nicht gebaut: eine Übersetzung von Alltagssprache in Suchfilter, ein
@@ -147,3 +151,6 @@ Der Test `a_turn_asks_the_endpoint_turns_the_call_into_a_plan_and_applies_it`
 startet einen Mock-Endpunkt im Prozess: Anfrage → Tool-Call → Plan → Apply auf
 einen Temp-Ordner. `a_switched_off_feature_takes_its_tool_out_of_the_request`
 prüft, dass die Options-Schalter die Werkzeugliste wirklich kürzen.
+`a_text_plan_lists_the_folder_and_is_not_shown_raw` prüft den Fall aus dem
+Fehlerbericht: Das Modell schreibt `plan: list_files(path=...)`, der Aufruf wird
+als `list_folder` ausgeführt, und der rohe Text erscheint nicht im Chat.

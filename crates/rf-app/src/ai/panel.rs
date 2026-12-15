@@ -347,6 +347,21 @@ impl Panel {
                     line.text.push_str(&piece);
                 }
             }
+            Event::Replace(text) => {
+                if let Some(index) = self.current_line {
+                    if index >= self.chat.lines.len() {
+                        self.current_line = None;
+                    } else if text.is_empty() {
+                        self.chat.lines.remove(index);
+                        self.current_line = None;
+                    } else if let Some(line) = self.chat.lines.get_mut(index) {
+                        line.text = text;
+                    }
+                } else if !text.is_empty() {
+                    self.chat.lines.push(Line { who: Who::Assistant, text });
+                    self.current_line = Some(self.chat.lines.len() - 1);
+                }
+            }
             Event::Tool { name, ok, note } => {
                 let mark = if ok { "•" } else { "!" };
                 let note: String = note.chars().take(120).collect();
@@ -359,6 +374,7 @@ impl Panel {
         }
         if self.chat.lines.len() > 200 {
             self.chat.lines.drain(..40);
+            self.current_line = self.current_line.and_then(|i| i.checked_sub(40));
         }
         cx.notify();
         let _ = window;

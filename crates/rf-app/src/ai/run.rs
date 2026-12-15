@@ -5,10 +5,11 @@ use std::path::PathBuf;
 
 use futures::channel::mpsc::UnboundedSender;
 use rf_agent::{all_tools, is_write_tool, system_prompt, Guard, Plan, Toolbox};
-use rf_ai::{ChatRequest, Client, Message, Part};
+use rf_ai::{ChatRequest, Client, Message, Part, ToolCall};
 use serde_json::json;
 
 use super::config::AiSettings;
+use super::text_call;
 use super::vision;
 
 #[cfg(test)]
@@ -51,6 +52,59 @@ mod tests {
                 "{\"choices\":[{\"delta\":{\"content\":\"Der Plan steht.\"}}]}".to_string()
             };
             let mut stream = stream;
+            let _ = write!(
+                stream,
+                "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\ndata: {delta}\n\ndata: [DONE]\n\n"
+            );
+            let _ = stream.flush();
+        }
+    }
+
+    /// Answers with a text-formatted plan line, then with a sentence. The listener
+    /// stops after two requests or 3 seconds, so a missing second round fails the
+    /// test instead of blocking it.
+    fn serve_text(
+        listener: TcpListener,
+        plan: String,
+        answer: String,
+        seen: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
+        rounds: usize,
+    ) {
+        listener.set_nonblocking(true).unwrap();
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
+        for round in 0..rounds {
+            let mut stream = loop {
+                match listener.accept() {
+                    Ok((s, _)) => break s,
+                    Err(e)
+                        if e.kind() == std::io::ErrorKind::WouldBlock
+                            && std::time::Instant::now() < deadline =>
+                    {
+                        std::thread::sleep(std::time::Duration::from_millis(5));
+                    }
+                    _ => return,
+                }
+            };
+            stream.set_nonblocking(false).unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut len = 0usize;
+            loop {
+                let mut line = String::new();
+                if reader.read_line(&mut line).unwrap_or(0) == 0 {
+                    break;
+                }
+                if let Some(v) = line.to_ascii_lowercase().strip_prefix("content-length:") {
+                    len = v.trim().parse().unwrap_or(0);
+                }
+                if line == "\r\n" {
+                    break;
+                }
+            }
+            let mut body = vec![0u8; len];
+            let _ = std::io::Read::read_exact(&mut reader, &mut body);
+            seen.lock().unwrap().push(String::from_utf8_lossy(&body).into_owned());
+            let content = if round == 0 { plan.clone() } else { answer.clone() };
+            let delta = serde_json::json!({ "choices": [{ "delta": { "content": content } }] }).to_string();
             let _ = write!(
                 stream,
                 "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\ndata: {delta}\n\ndata: [DONE]\n\n"
@@ -140,6 +194,250 @@ mod tests {
         assert!(target.is_dir());
         let _ = std::fs::remove_dir_all(&root);
     }
+
+    #[test]
+    fn a_text_plan_lists_the_folder_and_is_not_shown_raw() {
+        let root = std::env::temp_dir().join(format!("fw-text-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("note.txt"), "hello").unwrap();
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let raw_path = root.to_string_lossy().replace('\\', "\\\\");
+        let plan = format!(
+            "Ich liste die Dateien und Ordner für Sie auf.\n\nplan: list_files(path='{raw_path}')"
+        );
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let seen_server = seen.clone();
+        let server = std::thread::spawn(move || {
+            serve_text(listener, plan, "Der Ordner enthält die Datei note.txt.".into(), seen_server, 2)
+        });
+
+        let spec = RunSpec {
+            ai: AiSettings {
+                endpoint: format!("http://127.0.0.1:{port}/v1"),
+                model: "mock".into(),
+                ..AiSettings::default()
+            },
+            key: None,
+            roots: vec![root.clone()],
+            current: root.clone(),
+            selection: Vec::new(),
+            history: Vec::new(),
+            message: "Was ist in diesem Ordner?".into(),
+            language: "de".into(),
+        };
+        let (tx, mut rx) = futures::channel::mpsc::unbounded();
+        run(spec, tx);
+        server.join().unwrap();
+
+        let mut replace = None;
+        let mut tool = None;
+        let mut text = String::new();
+        let mut error = None;
+        let mut plan = None;
+        while let Ok(Some(ev)) = rx.try_next() {
+            match ev {
+                Event::Delta(d) => text.push_str(&d),
+                Event::Replace(t) => replace = Some(t),
+                Event::Tool { name, ok, note } => tool = Some((name, ok, note)),
+                Event::Plan(p) => plan = Some(p),
+                Event::Error(e) => error = Some(e),
+                _ => {}
+            }
+        }
+        let replace = replace.expect("the raw plan line is replaced");
+        assert!(replace.contains("Ich liste"), "{replace}");
+        assert!(!replace.contains("plan:"), "{replace}");
+        assert!(!replace.contains("list_files"), "{replace}");
+        let (name, ok, note) = tool.expect("the read tool ran");
+        assert_eq!(name, "list_folder");
+        assert!(ok, "{note}");
+        assert!(note.contains("note.txt"), "{note}");
+        assert!(text.contains("Der Ordner enthält die Datei note.txt."), "{text}");
+        assert!(error.is_none(), "{error:?}");
+        assert!(plan.is_none());
+
+        let bodies = seen.lock().unwrap();
+        assert_eq!(bodies.len(), 2, "a tool result and a final answer");
+        assert!(bodies[0].contains("list_folder"), "the tool names are in the prompt");
+        assert!(bodies[1].contains("TOOL RESULT (list_folder)"));
+        assert!(bodies[1].contains("note.txt"));
+        drop(bodies);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn an_unknown_text_tool_does_not_leave_its_raw_line() {
+        let root = std::env::temp_dir().join(format!("fw-text-unknown-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let seen_server = seen.clone();
+        let server = std::thread::spawn(move || {
+            serve_text(
+                listener,
+                "plan: get_files(path='C:\\\\nowhere')".into(),
+                String::new(),
+                seen_server,
+                1,
+            )
+        });
+
+        let spec = RunSpec {
+            ai: AiSettings {
+                endpoint: format!("http://127.0.0.1:{port}/v1"),
+                model: "mock".into(),
+                ..AiSettings::default()
+            },
+            key: None,
+            roots: vec![root.clone()],
+            current: root.clone(),
+            selection: Vec::new(),
+            history: Vec::new(),
+            message: "Was ist in diesem Ordner?".into(),
+            language: "de".into(),
+        };
+        let (tx, mut rx) = futures::channel::mpsc::unbounded();
+        run(spec, tx);
+        server.join().unwrap();
+
+        let mut replace = None;
+        let mut error = None;
+        let mut tool = None;
+        while let Ok(Some(ev)) = rx.try_next() {
+            match ev {
+                Event::Replace(t) => replace = Some(t),
+                Event::Error(e) => error = Some(e),
+                Event::Tool { .. } => tool = Some(()),
+                _ => {}
+            }
+        }
+        let replace = replace.expect("the raw line is replaced");
+        assert!(!replace.contains("get_files"), "{replace}");
+        assert!(!replace.contains("plan:"), "{replace}");
+        let error = error.expect("an error");
+        assert!(error.contains("not available"), "{error}");
+        assert!(tool.is_none());
+        assert_eq!(seen.lock().unwrap().len(), 1);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_repeated_text_tool_runs_only_once() {
+        let root = std::env::temp_dir().join(format!("fw-text-repeat-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("note.txt"), "hello").unwrap();
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let raw_path = root.to_string_lossy().replace('\\', "\\\\");
+        let plan = format!("plan: list_files(path='{raw_path}')");
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let seen_server = seen.clone();
+        let plan_server = plan.clone();
+        let server = std::thread::spawn(move || {
+            serve_text(listener, plan_server.clone(), plan_server, seen_server, 2)
+        });
+
+        let spec = RunSpec {
+            ai: AiSettings {
+                endpoint: format!("http://127.0.0.1:{port}/v1"),
+                model: "mock".into(),
+                ..AiSettings::default()
+            },
+            key: None,
+            roots: vec![root.clone()],
+            current: root.clone(),
+            selection: Vec::new(),
+            history: Vec::new(),
+            message: "Was ist in diesem Ordner?".into(),
+            language: "de".into(),
+        };
+        let (tx, mut rx) = futures::channel::mpsc::unbounded();
+        run(spec, tx);
+        server.join().unwrap();
+
+        let mut tools = 0usize;
+        let mut error = None;
+        while let Ok(Some(ev)) = rx.try_next() {
+            match ev {
+                Event::Tool { .. } => tools += 1,
+                Event::Error(e) => error = Some(e),
+                _ => {}
+            }
+        }
+        assert_eq!(tools, 1, "the read runs once");
+        let error = error.expect("a repeat error");
+        assert!(error.contains("wiederholt"), "{error}");
+        assert_eq!(seen.lock().unwrap().len(), 2);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_text_write_call_becomes_a_plan_and_nothing_runs_yet() {
+        let root = std::env::temp_dir().join(format!("fw-text-write-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        let target = root.join("new-folder");
+        let raw_path = target.to_string_lossy().replace('\\', "\\\\");
+        let plan = format!("plan: create_folder(path='{raw_path}')");
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let seen_server = seen.clone();
+        let server = std::thread::spawn(move || {
+            serve_text(listener, plan, "Der Plan steht.".into(), seen_server, 2)
+        });
+
+        let spec = RunSpec {
+            ai: AiSettings {
+                endpoint: format!("http://127.0.0.1:{port}/v1"),
+                model: "mock".into(),
+                ..AiSettings::default()
+            },
+            key: None,
+            roots: vec![root.clone()],
+            current: root.clone(),
+            selection: Vec::new(),
+            history: Vec::new(),
+            message: "Lege einen Ordner new-folder an".into(),
+            language: "de".into(),
+        };
+        let (tx, mut rx) = futures::channel::mpsc::unbounded();
+        run(spec, tx);
+        server.join().unwrap();
+
+        let mut planned = None;
+        let mut text = String::new();
+        let mut error = None;
+        while let Ok(Some(ev)) = rx.try_next() {
+            match ev {
+                Event::Plan(p) => planned = Some(p),
+                Event::Delta(d) => text.push_str(&d),
+                Event::Error(e) => error = Some(e),
+                _ => {}
+            }
+        }
+        assert!(error.is_none(), "{error:?}");
+        assert!(text.contains("Der Plan steht."), "{text}");
+        let planned = planned.expect("a plan");
+        assert_eq!(planned.actions.len(), 1);
+        assert!(!target.exists(), "a plan must not run before Apply");
+        assert_eq!(seen.lock().unwrap().len(), 2);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn the_names_small_models_invent_map_to_real_tools() {
+        assert_eq!(super::canonical_tool("list_files"), "list_folder");
+        assert_eq!(super::canonical_tool("read_file"), "read_text");
+        assert_eq!(super::canonical_tool("delete"), "trash");
+        assert_eq!(super::canonical_tool("list_folder"), "list_folder");
+    }
 }
 
 #[derive(Debug)]
@@ -147,6 +445,9 @@ pub enum Event {
     /// A new model round starts (a tool result is in, or this is the first).
     Round,
     Delta(String),
+    /// Replaces the assistant line that is being streamed: a text-formatted tool
+    /// call is taken out before the tool runs.
+    Replace(String),
     Tool { name: String, ok: bool, note: String },
     Plan(Plan),
     Error(String),
@@ -190,6 +491,28 @@ fn offered_tools(ai: &super::config::AiSettings) -> Vec<rf_ai::ToolDef> {
     tools
 }
 
+/// Names a small model tends to invent, mapped to the tool that exists.
+fn canonical_tool(name: &str) -> &str {
+    match name {
+        "list_files" | "list_dir" | "ls" | "dir" | "list" => "list_folder",
+        "read_file" => "read_text",
+        "find" | "find_file" | "search_files" => "find_files",
+        "mkdir" | "create_dir" => "create_folder",
+        "delete" | "remove" | "rm" => "trash",
+        "search" => "search_text",
+        _ => name,
+    }
+}
+
+/// A line for a model that sends only the call, with no words around it.
+fn fallback_line(language: &str) -> &'static str {
+    if language.starts_with("de") {
+        "Ich sehe nach."
+    } else {
+        "Let me check."
+    }
+}
+
 /// Runs to the end and sends events. Blocking: call it on a thread of its own.
 pub fn run(spec: RunSpec, tx: UnboundedSender<Event>) {
     let client = Client::new(spec.ai.endpoint.clone(), spec.key.clone().unwrap_or_default());
@@ -208,11 +531,27 @@ pub fn run(spec: RunSpec, tx: UnboundedSender<Event>) {
     }
 
     let selection: Vec<String> = spec.selection.iter().map(|p| rf_agent::plan::clean(p)).collect();
-    let mut messages = vec![Message::system(system_prompt(
+    let offered = offered_tools(&spec.ai);
+    let mut system = system_prompt(
         &rf_agent::plan::clean(&spec.current),
         &selection,
         language_note(&spec.language),
-    ))];
+    );
+    if spec.ai.tools {
+        system.push_str("\nTOOL NAMES\nUse these exact names: ");
+        system.push_str(&offered.iter().map(|t| t.name.as_str()).collect::<Vec<_>>().join(", "));
+        system.push_str(".\nNever write a tool call as text. Call the tool itself.\n");
+    } else {
+        system = system.replace(
+            "Use the tools for facts. Never guess names, sizes or paths.",
+            "The file tools are off. Never guess names, sizes or paths.",
+        );
+        system.push_str(
+            "\nTOOLS ARE OFF\nThe user turned the file tools off. Do not list files or plan changes. \
+             Say that the tools are off and where the switch is.\n",
+        );
+    }
+    let mut messages = vec![Message::system(system)];
     let keep = usize::from(spec.ai.history.clamp(0, 20));
     for (user, text) in spec.history.iter().rev().take(keep).rev() {
         messages.push(if *user { Message::user(text.clone()) } else { Message::assistant(text.clone()) });
@@ -227,6 +566,8 @@ pub fn run(spec: RunSpec, tx: UnboundedSender<Event>) {
     messages.push(Message::user_with(parts));
 
     let mut tool_calls = 0usize;
+    let mut text_calls = 0usize;
+    let mut text_seen = std::collections::HashSet::new();
     for _round in 0..5 {
         if tx.unbounded_send(Event::Round).is_err() {
             return;
@@ -235,38 +576,123 @@ pub fn run(spec: RunSpec, tx: UnboundedSender<Event>) {
         request.temperature = spec.ai.temperature.clamp(0.0, 2.0);
         request.max_tokens = spec.ai.max_tokens.clamp(64, 16_384);
         if spec.ai.tools {
-            request = request.with_tools(offered_tools(&spec.ai));
+            request = request.with_tools(offered.clone());
         }
         let mut on_text = |piece: &str| {
             let _ = tx.unbounded_send(Event::Delta(piece.to_string()));
         };
         match client.chat_streaming(&request, &mut on_text) {
             Ok(answer) => {
-                if answer.tool_calls.is_empty() {
+                let mut calls = answer.tool_calls;
+                let mut assistant_text = answer.text.clone();
+                let mut from_text = false;
+
+                if calls.is_empty() && !spec.ai.tools {
+                    if let Some(found) = text_call::find(&answer.text) {
+                        let clean = text_call::without(&answer.text, &found);
+                        let _ = tx.unbounded_send(Event::Replace(if clean.is_empty() {
+                            fallback_line(&spec.language).to_string()
+                        } else {
+                            clean
+                        }));
+                        let _ = tx.unbounded_send(Event::Error(if spec.language.starts_with("de") {
+                            "Die Dateiwerkzeuge sind aus. Schalte sie in den Optionen ein.".into()
+                        } else {
+                            "The file tools are off. Turn them on in the options.".into()
+                        }));
+                        let _ = tx.unbounded_send(Event::Done);
+                        return;
+                    }
+                }
+
+                if calls.is_empty() && spec.ai.tools {
+                    if let Some(found) = text_call::find(&answer.text) {
+                        let clean = text_call::without(&answer.text, &found);
+                        assistant_text = if clean.is_empty() {
+                            fallback_line(&spec.language).to_string()
+                        } else {
+                            clean
+                        };
+                        let _ = tx.unbounded_send(Event::Replace(assistant_text.clone()));
+
+                        let name = canonical_tool(&found.name);
+                        if !offered.iter().any(|t| t.name == name) {
+                            let _ = tx.unbounded_send(Event::Error(format!(
+                                "the model called '{}', but that tool is not available",
+                                found.name
+                            )));
+                            let _ = tx.unbounded_send(Event::Done);
+                            return;
+                        }
+                        if text_calls >= 4 {
+                            let _ = tx.unbounded_send(Event::Error("too many tool calls in one turn".into()));
+                            let _ = tx.unbounded_send(Event::Done);
+                            return;
+                        }
+                        let signature = format!("{}\u{1}{}", name, found.args);
+                        if !text_seen.insert(signature) {
+                            let _ = tx.unbounded_send(Event::Error(if spec.language.starts_with("de") {
+                                "Das Modell hat denselben Aufruf wiederholt. Ich habe gestoppt.".into()
+                            } else {
+                                "The model repeated the same tool call; stopped.".into()
+                            }));
+                            let _ = tx.unbounded_send(Event::Done);
+                            return;
+                        }
+                        text_calls += 1;
+                        calls = vec![ToolCall {
+                            id: format!("text_{text_calls}"),
+                            name: name.to_string(),
+                            arguments: found.args.to_string(),
+                        }];
+                        from_text = true;
+                    }
+                }
+
+                if calls.is_empty() {
                     break;
                 }
-                messages.push(Message::assistant_calls(answer.text.clone(), answer.tool_calls.clone()));
-                for call in answer.tool_calls {
+                if from_text {
+                    messages.push(Message::assistant(assistant_text.clone()));
+                } else {
+                    messages.push(Message::assistant_calls(assistant_text.clone(), calls.clone()));
+                }
+                for call in calls {
                     tool_calls += 1;
                     if tool_calls > 24 {
                         let _ = tx.unbounded_send(Event::Error("too many tool calls in one turn".into()));
                         let _ = tx.unbounded_send(Event::Done);
                         return;
                     }
+                    let name = canonical_tool(&call.name).to_string();
                     let args = match call.args() {
                         Ok(v) => v,
                         Err(_) => json!({}),
                     };
-                    let result = if is_write_tool(&call.name) {
-                        toolbox.write(&call.name, &args)
+                    let result = if is_write_tool(&name) {
+                        toolbox.write(&name, &args)
                     } else {
-                        toolbox.read(&call.name, &args)
+                        toolbox.read(&name, &args)
                     };
                     let (ok, content, note) = match result {
                         Ok(v) => {
                             let note = match &v {
                                 serde_json::Value::Object(o) => {
-                                    if let Some(n) = o.get("seen").and_then(|x| x.as_u64()) {
+                                    if let Some(entries) = o.get("entries").and_then(|x| x.as_array()) {
+                                        let names = entries
+                                            .iter()
+                                            .filter_map(|e| e.get("name").and_then(|n| n.as_str()))
+                                            .take(3)
+                                            .collect::<Vec<_>>();
+                                        let label = if entries.len() == 1 { "entry" } else { "entries" };
+                                        if names.is_empty() {
+                                            format!("{} {label}", entries.len())
+                                        } else {
+                                            let more = entries.len().saturating_sub(names.len());
+                                            let more = if more == 0 { String::new() } else { format!(", +{more}") };
+                                            format!("{} {label}: {}{more}", entries.len(), names.join(", "))
+                                        }
+                                    } else if let Some(n) = o.get("seen").and_then(|x| x.as_u64()) {
                                         format!("{n} seen")
                                     } else if let Some(n) = o.get("matches").and_then(|x| x.as_array()).map(|a| a.len()) {
                                         format!("{n} matches")
@@ -284,8 +710,14 @@ pub fn run(spec: RunSpec, tx: UnboundedSender<Event>) {
                         }
                         Err(e) => (false, json!({ "error": e.clone() }).to_string(), e),
                     };
-                    let _ = tx.unbounded_send(Event::Tool { name: call.name.clone(), ok, note });
-                    messages.push(Message::tool(&call.id, content));
+                    let _ = tx.unbounded_send(Event::Tool { name: name.clone(), ok, note });
+                    if from_text {
+                        messages.push(Message::user(format!(
+                            "TOOL RESULT ({name})\n{content}\n\nUse this result to answer the user's question. Do not repeat the same call."
+                        )));
+                    } else {
+                        messages.push(Message::tool(&call.id, content));
+                    }
                 }
             }
             Err(e) => {
